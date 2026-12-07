@@ -1,1 +1,2 @@
-# email-provider-allowlist
+# email provider allowlist
+Blocking disposable domains is an endless game of whack-a-mole, while overly strict allowlists lock out privacy-conscious users. This repository maintains a curated allowlist of legitimate email providers—from major portals to privacy-focused services and aliases (Proton, Tuta, Fastmail, SimpleLogin, addy.io, Apple Hide My Email)—aiming for 99.9%+ real-user signup coverage with minimal spam.
