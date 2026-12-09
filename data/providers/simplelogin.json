@@ -9,18 +9,27 @@
     "guide": {
       "url": "https://simplelogin.io/docs/subdomain/new/",
       "type": "official_documentation",
-      "note": "New subdomain instructions demonstrate aliases under a user-selected label. Only that form was verified."
+      "note": "New subdomain instructions demonstrate aliases under a user-selected label."
+    },
+    "create": {
+      "url": "https://simplelogin.io/docs/getting-started/create-alias/",
+      "type": "official_documentation",
+      "note": "The UUID alias example uses the exact domain aleeas.com."
     }
   },
   "domains": {
     "aleeas.com": {
       "status": "active",
-      "sources": ["guide"],
+      "sources": ["create", "guide"],
       "verifiedOn": "2026-12-09",
-      "matchApex": false,
+      "matchApex": true,
       "subdomains": {
         "mode": "allowed",
         "maxDepth": 1
+      },
+      "fieldSources": {
+        "matchApex": ["create"],
+        "subdomains": ["guide"]
       }
     }
   }

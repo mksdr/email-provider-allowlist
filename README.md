@@ -21,6 +21,7 @@ import {
   lookup,
   classify,
   isKnownDomain,
+  evaluatePolicy,
   isAllowed,
   normalize,
   getProvider,
@@ -31,17 +32,20 @@ classify("sample@duck.com").kind; // "forwarding"
 isKnownDomain("user.anonaddy.com"); // true
 getProvider("proton-mail")?.name; // "Proton Mail"
 normalize("h.e.l.l.o+test@gmail.com"); // "hello@gmail.com"
-const decision = isAllowed("student@school.example", { policy: "balanced" });
+isAllowed("sample@aleeas.com"); // true
+const decision = evaluatePolicy("student@school.example", {
+  policy: "balanced",
+});
 if (decision === "review") {
   // Apply your own verification process.
 }
 ```
 
-`lookup` and `isKnownDomain` accept a domain. `classify`, `normalize` and `isAllowed` accept a bare address. Classification returns `mailbox`, `forwarding`, `other`, `unknown` or `invalid`. For a known domain inspect `serviceType` to distinguish hybrid, disposable and unclassified services. A match identifies a documented domain pattern. Individual usernames and subdomains may be unassigned. A shared domain such as icloud.com can serve several address types. Provider lookup returns undefined for a missing ID.
+`lookup` and `isKnownDomain` accept a domain. `classify`, `normalize`, `evaluatePolicy` and `isAllowed` accept a bare address. Classification returns `mailbox`, `forwarding`, `other`, `unknown` or `invalid`. For a known domain inspect `serviceType` to distinguish hybrid, disposable and unclassified services. A match identifies a documented domain pattern. Individual usernames and subdomains may be unassigned. A shared domain such as icloud.com can serve several address types. Provider lookup returns undefined for a missing ID.
 
 ## Policy decisions
 
-Compare the result explicitly with `"allow"`. All three result strings are truthy in JavaScript.
+`evaluatePolicy()` returns `"allow"`, `"deny"` or `"review"`. Use it when review needs a separate action. `isAllowed()` returns a boolean and is true only for an allow decision.
 
 | Input                                | Strict (default) | Balanced | Open  |
 | ------------------------------------ | ---------------- | -------- | ----- |
@@ -53,7 +57,7 @@ Compare the result explicitly with `"allow"`. All three result strings are truth
 After parsing, an exact `blockDomains` entry takes precedence over `allowDomains`. An explicit allow overrides service and status filters. The preset handles unregistered domains. For registered domains, `serviceTypes` can narrow the selection. Inactive or explicitly unusable records and known disposable services return deny. Active mailbox, forwarding and hybrid services qualify, as do records documenting continued use. Other uncertain records return deny under strict and review otherwise.
 
 ```js
-isAllowed(address, {
+evaluatePolicy(address, {
   policy: "balanced",
   allowDomains: ["school.example"],
   blockDomains: ["blocked.example"], // may come from a separate local list

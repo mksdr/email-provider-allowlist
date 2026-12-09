@@ -7,7 +7,7 @@ export interface Options {
   blockDomains?: readonly string[];
   serviceTypes?: readonly ServiceType[];
 }
-export function isAllowed(
+export function evaluatePolicy(
   input: string,
   options: Options = {},
 ): "allow" | "deny" | "review" {
@@ -37,4 +37,8 @@ export function isAllowed(
   )
     return "allow";
   return options.policy === "strict" || !options.policy ? "deny" : "review";
+}
+
+export function isAllowed(input: string, options?: Options): boolean {
+  return evaluatePolicy(input, options) === "allow";
 }

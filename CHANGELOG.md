@@ -2,6 +2,8 @@
 
 ## 0.1.0 — Unreleased
 
+- Use evaluatePolicy for three-way decisions and isAllowed for boolean checks. Include SimpleLogin aliases issued directly at aleeas.com in exact-domain exports.
+
 - Introduced independently reviewed provider records and field-specific evidence, a draft-07 schema and deterministic JSON, CSV and text exports.
 - Added offline ESM lookup, classification, configurable policies and explicit duplicate-hint normalization. Subdomain-only records allow documented child patterns without allowing the base address domain.
 - Scoped Apple relay classification to evidenced domains and identified the shared iCloud domain as hybrid. Historical me.com and mac.com remain eligible based on continued use.
