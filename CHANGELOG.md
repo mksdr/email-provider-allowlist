@@ -2,6 +2,8 @@
 
 ## 0.1.0 — Unreleased
 
+- Require field-specific citations for normalization options, subdomain policies and subdomain-only matching. Opt-in normalization now removes plus tags on proton.me, protonmail.com and pm.me.
+
 - Use evaluatePolicy for three-way decisions and isAllowed for boolean checks. Include SimpleLogin aliases issued directly at aleeas.com in exact-domain exports.
 
 - Introduced independently reviewed provider records and field-specific evidence, a draft-07 schema and deterministic JSON, CSV and text exports.

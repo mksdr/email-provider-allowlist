@@ -19,6 +19,9 @@
       "verifiedOn": "2026-12-09",
       "normalization": {
         "stripPlusTag": true
+      },
+      "fieldSources": {
+        "normalization.stripPlusTag": ["guide"]
       }
     }
   }

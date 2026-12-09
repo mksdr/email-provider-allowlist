@@ -20,6 +20,9 @@
       "subdomains": {
         "mode": "allowed",
         "maxDepth": 1
+      },
+      "fieldSources": {
+        "subdomains": ["guide"]
       }
     },
     "anonaddy.me": {

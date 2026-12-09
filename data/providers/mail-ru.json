@@ -19,6 +19,9 @@
       "verifiedOn": "2026-12-09",
       "normalization": {
         "lowercaseLocalPart": true
+      },
+      "fieldSources": {
+        "normalization.lowercaseLocalPart": ["guide"]
       }
     }
   }

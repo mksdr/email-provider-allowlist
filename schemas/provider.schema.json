@@ -114,6 +114,7 @@
               "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
             },
             "fieldSources": {
+              "description": "The build requires a source mapping for each declared normalization field, an explicit subdomains policy, and matchApex when false.",
               "type": "object",
               "additionalProperties": {
                 "type": "array",

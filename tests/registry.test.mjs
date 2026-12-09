@@ -77,7 +77,9 @@ test("only documented transformations, opt-in and idempotent", () => {
   for (const [input, expected] of [
     ["H.e.l.lo+test@GMAIL.COM", "Hello@gmail.com"],
     ["a.b+tag@googlemail.com", "ab@gmail.com"],
-    ["Alice+tag@proton.me", "Alice+tag@proton.me"],
+    ["A.lice+tag@proton.me", "A.lice@proton.me"],
+    ["A.lice+tag@protonmail.com", "A.lice@protonmail.com"],
+    ["A.lice+tag@pm.me", "A.lice@pm.me"],
     ["A.b+t@x.example", "A.b+t@x.example"],
     ["a+b@disroot.org", "a@disroot.org"],
     ["User@me.com", "User@me.com"],
@@ -136,6 +138,32 @@ test("policy precedence and tri-state decisions", () => {
   );
 });
 const gmail = JSON.parse(fs.readFileSync("data/providers/gmail.json"));
+test("sensitive rules require evidence for each declared field", () => {
+  const fixture = structuredClone(gmail);
+  const domain = fixture.domains["googlemail.com"];
+  domain.normalization.lowercaseLocalPart = false;
+  domain.subdomains = { mode: "allowed", maxDepth: 1 };
+  domain.matchApex = false;
+  for (const field of [
+    "normalization.lowercaseLocalPart",
+    "subdomains",
+    "matchApex",
+  ]) {
+    domain.fieldSources[field] = ["guide"];
+  }
+  compile([fixture]);
+  for (const field of Object.keys(domain.fieldSources)) {
+    const incomplete = structuredClone(fixture);
+    delete incomplete.domains["googlemail.com"].fieldSources[field];
+    assert.throws(() => compile([incomplete]), {
+      message: `missing field evidence for googlemail.com: ${field}`,
+    });
+  }
+  domain.fieldSources.subdomains = ["uncited"];
+  assert.throws(() => compile([fixture]), /invalid field evidence subdomains/);
+  domain.fieldSources.subdomains = [];
+  assert.throws(() => compile([fixture]), /minItems/);
+});
 test("schema, evidence and domain integrity", () => {
   for (const mutate of [
     (p) => {
@@ -149,6 +177,9 @@ test("schema, evidence and domain integrity", () => {
     },
     (p) => {
       p.domains["gmail.com"].normalization.canonicalDomain = "missing.example";
+      p.domains["gmail.com"].fieldSources["normalization.canonicalDomain"] = [
+        "guide",
+      ];
     },
     (p) => {
       p.domains["a..com"] = p.domains["gmail.com"];
@@ -226,6 +257,7 @@ test("explicit child boundaries, retired domains and restricted wildcard fixture
       domains: {
         "parent.example": {
           ...base,
+          fieldSources: { subdomains: ["guide"] },
           subdomains: {
             mode: "allowed",
             maxDepth: 2,

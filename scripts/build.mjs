@@ -68,6 +68,17 @@ export function compile(records) {
         d.sources.every((id) => Object.hasOwn(p.sources, id)),
         `unknown evidence ${name}`,
       );
+      const requiredFields = Object.keys(d.normalization ?? {}).map(
+        (key) => `normalization.${key}`,
+      );
+      if (d.subdomains) requiredFields.push("subdomains");
+      if (d.matchApex === false) requiredFields.push("matchApex");
+      for (const field of requiredFields) {
+        assert(
+          Object.hasOwn(d.fieldSources ?? {}, field),
+          `missing field evidence for ${name}: ${field}`,
+        );
+      }
       for (const [field, ids] of Object.entries(d.fieldSources ?? {})) {
         assert(
           field
