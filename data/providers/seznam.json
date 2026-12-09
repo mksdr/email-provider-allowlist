@@ -1,0 +1,40 @@
+{
+  "id": "seznam",
+  "name": "Email.cz",
+  "website": "https://email.seznam.cz/",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://email.seznam.cz/",
+      "type": "official_website",
+      "note": "The official mail sign-in domain selector includes these suffixes."
+    },
+    "mailbox": {
+      "type": "official_documentation",
+      "url": "https://o-seznam.cz/napoveda/email/zalozeni-schranky/",
+      "note": "The account guide identifies email.seznam.cz as the login for the mailbox created by registration."
+    }
+  },
+  "domains": {
+    "seznam.cz": {
+      "status": "active",
+      "sources": ["guide", "mailbox"],
+      "verifiedOn": "2026-12-09",
+      "existingAddresses": true
+    },
+    "email.cz": {
+      "status": "active",
+      "sources": ["guide", "mailbox"],
+      "verifiedOn": "2026-12-09",
+      "existingAddresses": true
+    },
+    "post.cz": {
+      "status": "active",
+      "sources": ["guide", "mailbox"],
+      "verifiedOn": "2026-12-09",
+      "existingAddresses": true
+    }
+  }
+}

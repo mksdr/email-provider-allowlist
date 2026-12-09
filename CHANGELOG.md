@@ -1,0 +1,8 @@
+# Changelog
+
+## 0.1.0 — Unreleased
+
+- Introduced independently reviewed provider records and field-specific evidence, a draft-07 schema and deterministic JSON, CSV and text exports.
+- Added offline ESM lookup, classification, configurable policies and explicit duplicate-hint normalization. Subdomain-only records allow documented child patterns without allowing the base address domain.
+- Scoped Apple relay classification to evidenced domains and identified the shared iCloud domain as hybrid. Historical me.com and mac.com remain eligible based on continued use.
+- Added validation, local tarball installation tests, review workflows and manually dispatched release preparation. The existing code license remains MIT. The independent dataset is dedicated under CC0.

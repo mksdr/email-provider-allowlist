@@ -1,0 +1,27 @@
+{
+  "id": "simplelogin",
+  "name": "SimpleLogin",
+  "website": "https://simplelogin.io/",
+  "serviceType": "forwarding",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://simplelogin.io/docs/subdomain/new/",
+      "type": "official_documentation",
+      "note": "New subdomain instructions demonstrate aliases under a user-selected label. Only that form was verified."
+    }
+  },
+  "domains": {
+    "aleeas.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "matchApex": false,
+      "subdomains": {
+        "mode": "allowed",
+        "maxDepth": 1
+      }
+    }
+  }
+}

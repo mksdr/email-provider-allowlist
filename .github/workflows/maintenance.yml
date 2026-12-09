@@ -1,0 +1,32 @@
+name: Registry review
+on:
+  schedule:
+    - cron: "23 6 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24 }
+      - run: npm ci && npm run generate
+      - run: node scripts/maintenance.mjs > observations.json
+      - run: npm outdated --json > outdated.json || test "$?" = 1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: registry-review
+          path: |
+            observations.json
+            outdated.json
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Registry review $(date -u +%Y-%m)" --body "Inspect the [DNS, source and dependency reports]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). Compare MX and NS with the previous run, investigate ownership changes, and verify links still support the cited facts. Review regional candidates in RESEARCH.md. Record findings and propose evidence-backed edits in a PR."

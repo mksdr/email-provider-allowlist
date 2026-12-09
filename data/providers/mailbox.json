@@ -1,0 +1,22 @@
+{
+  "id": "mailbox",
+  "name": "mailbox",
+  "website": "https://mailbox.org/",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "paid",
+  "sources": {
+    "guide": {
+      "url": "https://mailbox.org/en/",
+      "type": "official_website",
+      "note": "Private plans list mail storage and aliases at mailbox.org."
+    }
+  },
+  "domains": {
+    "mailbox.org": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09"
+    }
+  }
+}

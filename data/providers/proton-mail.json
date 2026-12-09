@@ -1,0 +1,32 @@
+{
+  "id": "proton-mail",
+  "name": "Proton Mail",
+  "website": "https://proton.me/mail",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "freemium",
+  "sources": {
+    "guide": {
+      "url": "https://proton.me/support/what-is-difference-between-proton-domains",
+      "type": "official_documentation",
+      "note": "The primary and additional addresses section identifies domains for a Proton mailbox and describes free and paid plans."
+    }
+  },
+  "domains": {
+    "proton.me": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09"
+    },
+    "protonmail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09"
+    },
+    "pm.me": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "terra",
+  "name": "Terra Mail",
+  "website": "https://mail.terra.com.br/",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://servicos.terra.com.br/para-voce/terra-mail",
+      "type": "official_website",
+      "note": "The Outlook setup tutorial describes a consumer email account ending in @terra.com.br."
+    }
+  },
+  "domains": {
+    "terra.com.br": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "existingAddresses": true
+    }
+  }
+}

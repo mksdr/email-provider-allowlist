@@ -1,0 +1,27 @@
+{
+  "id": "firefox-relay",
+  "name": "Firefox Relay",
+  "website": "https://relay.firefox.com/",
+  "serviceType": "forwarding",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://relay.firefox.com/",
+      "type": "official_website",
+      "note": "The personal email domain feature demonstrates masks under yourdomain.mozmail.com."
+    }
+  },
+  "domains": {
+    "mozmail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "matchApex": false,
+      "subdomains": {
+        "mode": "allowed",
+        "maxDepth": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "naver",
+  "name": "네이버 메일",
+  "website": "https://mail.naver.com/",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://help.naver.com/service/30029/contents/21350?lang=ko",
+      "type": "official_documentation",
+      "note": "The Outlook setup instructions identify the user mailbox. The IMAP account screenshot in step 3 shows @naver.com in the email and username fields."
+    }
+  },
+  "domains": {
+    "naver.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "existingAddresses": true
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "addy",
+  "name": "addy.io",
+  "website": "https://addy.io/",
+  "serviceType": "forwarding",
+  "registration": "unknown",
+  "pricing": "freemium",
+  "sources": {
+    "guide": {
+      "url": "https://addy.io/faq/",
+      "type": "official_documentation",
+      "note": "Free shared domains are listed in the downgrade FAQ. Catch-all examples show aliases under username.anonaddy.com."
+    }
+  },
+  "domains": {
+    "anonaddy.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "subdomains": {
+        "mode": "allowed",
+        "maxDepth": 1
+      }
+    },
+    "anonaddy.me": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09"
+    }
+  }
+}

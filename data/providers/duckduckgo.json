@@ -1,0 +1,23 @@
+{
+  "id": "duckduckgo",
+  "name": "DuckDuckGo Email Protection",
+  "website": "https://duckduckgo.com/email/",
+  "serviceType": "forwarding",
+  "registration": "public",
+  "pricing": "free",
+  "sources": {
+    "guide": {
+      "url": "https://spreadprivacy.com/protect-your-inbox-with-duckduckgo-email-protection/",
+      "type": "official_website",
+      "note": "Launch announcement describes personal and private Duck Addresses, free forwarding and public signup."
+    }
+  },
+  "domains": {
+    "duck.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "webmail-za",
+  "name": "Webmail.co.za",
+  "website": "https://www.webmail.co.za/",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://www.webmail.co.za/faq",
+      "type": "official_documentation",
+      "note": "The mail client settings answer gives youremail@webmail.co.za as the username. The subscription FAQ explains the transition from free service."
+    }
+  },
+  "domains": {
+    "webmail.co.za": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "existingAddresses": true
+    }
+  }
+}

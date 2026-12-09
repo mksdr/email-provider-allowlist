@@ -1,0 +1,25 @@
+{
+  "id": "systemli",
+  "name": "systemli",
+  "website": "https://www.systemli.org/en/service/mail/",
+  "serviceType": "mailbox",
+  "registration": "invite_only",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://www.systemli.org/en/service/mail/",
+      "type": "official_documentation",
+      "note": "Mail service describes invite codes and infinite username+keyword subaddresses."
+    }
+  },
+  "domains": {
+    "systemli.org": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "normalization": {
+        "stripPlusTag": true
+      }
+    }
+  }
+}

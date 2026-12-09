@@ -1,0 +1,23 @@
+{
+  "id": "nate",
+  "name": "네이트 메일",
+  "website": "https://mail.nate.com/",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://mail.nate.com/",
+      "type": "official_website",
+      "note": "Login instructions explicitly tell Empas users to enter the address with @empas.com."
+    }
+  },
+  "domains": {
+    "empas.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "existingAddresses": true
+    }
+  }
+}

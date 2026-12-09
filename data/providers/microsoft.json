@@ -1,0 +1,23 @@
+{
+  "id": "microsoft",
+  "name": "Outlook.com",
+  "website": "https://support.microsoft.com/",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://support.microsoft.com/en-us/account-billing/add-or-remove-an-email-alias-in-outlook-com-459b1989-356d-40fa-a689-8f285b13f1f2",
+      "type": "official_documentation",
+      "note": "The account help page describes creating a new Outlook.com address attached to the account."
+    }
+  },
+  "domains": {
+    "outlook.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    }
+  }
+}

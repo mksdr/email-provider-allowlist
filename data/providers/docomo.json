@@ -1,0 +1,22 @@
+{
+  "id": "docomo",
+  "name": "ドコモメール",
+  "website": "https://www.docomo.ne.jp/service/docomo_mail/",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://www.docomo.ne.jp/service/docomo_mail/",
+      "type": "official_website",
+      "note": "ドコモメール identifies @docomo.ne.jp as the address usable on phones and computers."
+    }
+  },
+  "domains": {
+    "docomo.ne.jp": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "gmail",
+  "name": "Gmail",
+  "website": "https://mail.google.com/",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://gmail.googleblog.com/2008/03/2-hidden-ways-to-get-more-from-your.html",
+      "type": "official_documentation",
+      "note": "Consumer mailbox examples show plus addressing and dotted variants reaching the same inbox."
+    },
+    "dots": {
+      "type": "official_documentation",
+      "url": "https://support.google.com/mail/answer/7436150?hl=en",
+      "note": "The consumer Gmail dot rule explicitly excludes organizational domains."
+    },
+    "alternate": {
+      "url": "https://support.google.com/mail/answer/10313?hl=en",
+      "type": "official_documentation",
+      "note": "Messages addressed to gmail.com or googlemail.com go to the same place."
+    }
+  },
+  "domains": {
+    "gmail.com": {
+      "status": "active",
+      "sources": ["guide", "dots"],
+      "verifiedOn": "2026-12-09",
+      "normalization": {
+        "ignoreDots": true,
+        "stripPlusTag": true
+      },
+      "fieldSources": {
+        "normalization.ignoreDots": ["dots"],
+        "normalization.stripPlusTag": ["guide"]
+      }
+    },
+    "googlemail.com": {
+      "status": "active",
+      "sources": ["alternate", "dots", "guide"],
+      "verifiedOn": "2026-12-09",
+      "normalization": {
+        "ignoreDots": true,
+        "stripPlusTag": true,
+        "canonicalDomain": "gmail.com"
+      },
+      "fieldSources": {
+        "normalization.canonicalDomain": ["alternate"],
+        "normalization.stripPlusTag": ["alternate", "guide"],
+        "normalization.ignoreDots": ["alternate", "dots"]
+      }
+    }
+  }
+}

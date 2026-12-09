@@ -1,0 +1,58 @@
+{
+  "id": "apple",
+  "name": "iCloud Mail",
+  "website": "https://www.icloud.com/mail/",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://support.apple.com/en-us/118230",
+      "type": "official_documentation",
+      "note": "Account creation and migration dates determine which address endings a current user can use."
+    },
+    "relay": {
+      "type": "official_documentation",
+      "url": "https://developer.apple.com/documentation/signinwithapple/communicating-using-the-private-email-relay-service",
+      "note": "Private relay addresses end in private.icloud.com, privaterelay.appleid.com or icloud.com and route to a verified address. icloud.com also serves ordinary mailboxes."
+    }
+  },
+  "domains": {
+    "icloud.com": {
+      "status": "active",
+      "sources": ["guide", "relay"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true,
+      "serviceType": "hybrid",
+      "fieldSources": {
+        "serviceType": ["guide", "relay"]
+      }
+    },
+    "me.com": {
+      "status": "legacy",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "existingAddresses": true,
+      "newAddresses": false
+    },
+    "mac.com": {
+      "status": "legacy",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "existingAddresses": true,
+      "newAddresses": false
+    },
+    "private.icloud.com": {
+      "status": "active",
+      "serviceType": "forwarding",
+      "sources": ["relay"],
+      "verifiedOn": "2026-12-09"
+    },
+    "privaterelay.appleid.com": {
+      "status": "active",
+      "serviceType": "forwarding",
+      "sources": ["relay"],
+      "verifiedOn": "2026-12-09"
+    }
+  }
+}

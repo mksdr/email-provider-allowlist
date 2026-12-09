@@ -1,0 +1,145 @@
+{
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "website": { "type": "string", "pattern": "^https://[^\\s]+$" },
+    "serviceType": {
+      "enum": ["mailbox", "forwarding", "hybrid", "disposable", "unknown"]
+    },
+    "registration": {
+      "enum": ["public", "invite_only", "restricted", "closed", "unknown"]
+    },
+    "pricing": { "enum": ["free", "paid", "freemium", "unknown"] },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "regions": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[A-Z]{2}$" },
+      "uniqueItems": true
+    },
+    "sources": {
+      "type": "object",
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-z0-9]+(-[a-z0-9]+)*$": {
+          "type": "object",
+          "properties": {
+            "url": { "type": "string", "pattern": "^https://[^\\s]+$" },
+            "type": {
+              "enum": [
+                "official_documentation",
+                "official_website",
+                "official_signup",
+                "official_code",
+                "independent"
+              ]
+            },
+            "note": { "type": "string", "minLength": 1 }
+          },
+          "required": ["url", "type", "note"],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "domains": {
+      "type": "object",
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-z0-9.-]+$": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": ["active", "legacy", "deprecated", "inactive", "unknown"]
+            },
+            "matchApex": { "type": "boolean" },
+            "serviceType": {
+              "enum": [
+                "mailbox",
+                "forwarding",
+                "hybrid",
+                "disposable",
+                "unknown"
+              ]
+            },
+            "newAddresses": { "type": "boolean" },
+            "existingAddresses": { "type": "boolean" },
+            "subdomains": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": { "mode": { "enum": ["none", "unknown"] } },
+                  "required": ["mode"],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "mode": { "enum": ["allowed"] },
+                    "maxDepth": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 10
+                    },
+                    "labelPattern": { "enum": ["alphanumeric", "dns-label"] }
+                  },
+                  "required": ["mode", "maxDepth"],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "normalization": {
+              "type": "object",
+              "properties": {
+                "stripPlusTag": { "type": "boolean" },
+                "ignoreDots": { "type": "boolean" },
+                "lowercaseLocalPart": { "type": "boolean" },
+                "canonicalDomain": { "type": "string", "minLength": 1 }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "sources": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "uniqueItems": true,
+              "minItems": 1
+            },
+            "verifiedOn": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "fieldSources": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 },
+                "uniqueItems": true,
+                "minItems": 1
+              }
+            }
+          },
+          "required": ["status", "sources", "verifiedOn"],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "website",
+    "serviceType",
+    "registration",
+    "pricing",
+    "sources",
+    "domains"
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

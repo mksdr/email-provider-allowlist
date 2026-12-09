@@ -1,0 +1,29 @@
+{
+  "id": "qq-mail",
+  "name": "QQ邮箱",
+  "website": "https://mail.qq.com/",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://service.mail.qq.com/detail/0/318",
+      "type": "official_documentation",
+      "note": "The 一邮多名 guide documents sending from and receiving at QQ and Foxmail addresses. Pairing is account-specific."
+    }
+  },
+  "domains": {
+    "qq.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "existingAddresses": true
+    },
+    "foxmail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "existingAddresses": true
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "sapo",
+  "name": "SAPO Mail",
+  "website": "https://mail.sapo.pt/",
+  "serviceType": "mailbox",
+  "registration": "public",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://mail.sapo.pt/",
+      "type": "official_signup",
+      "note": "The Portuguese mail service shows the @sapo.pt address creation field."
+    }
+  },
+  "domains": {
+    "sapo.pt": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    }
+  }
+}

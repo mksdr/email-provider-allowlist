@@ -1,0 +1,25 @@
+{
+  "id": "disroot",
+  "name": "Disroot",
+  "website": "https://disroot.org/en/services/email",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://disroot.org/en/services/email",
+      "type": "official_website",
+      "note": "Sub-addressing examples show tagged addresses delivered to the user mailbox."
+    }
+  },
+  "domains": {
+    "disroot.org": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "normalization": {
+        "stripPlusTag": true
+      }
+    }
+  }
+}
