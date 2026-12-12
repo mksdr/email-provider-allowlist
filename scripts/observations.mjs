@@ -1,7 +1,7 @@
 import dns from "node:dns";
 import { get } from "node:https";
 import { BlockList, isIP } from "node:net";
-import { domainName } from "../src/input.ts";
+import { isEvidenceURL } from "./evidence.mjs";
 
 export async function observe(work) {
   try {
@@ -88,14 +88,7 @@ export async function inspectLink(source, send = request) {
   const signal = AbortSignal.timeout(12000);
   for (let redirects = 0; redirects <= 5; redirects++) {
     // IP literals bypass the socket lookup. Require DNS names on HTTPS.
-    if (
-      url.protocol !== "https:" ||
-      url.username ||
-      url.password ||
-      url.port ||
-      !domainName(url.hostname)
-    )
-      throw unsafeDestination();
+    if (!isEvidenceURL(url)) throw unsafeDestination();
     const { status, location } = await send(url, {
       agent: false,
       lookup: publicLookup,

@@ -8,6 +8,10 @@ Mailbox services store messages. Forwarders route them to another destination. A
 
 ## Evidence and dates
 
+Use HTTPS URLs with a DNS name, the default port and no credentials for provider websites and evidence. Build validation checks the URL structure offline. Maintenance also checks the resolved addresses of evidence links before connecting.
+
+Each `fieldSources` key must name a fact present in that domain record, such as `status`, `subdomains` or `normalization.stripPlusTag`. Paths cannot refer to `sources`, `fieldSources`, `verifiedOn`, array elements or properties of scalar values.
+
 Read the relevant passage in an official help article, specification, website, announcement, signup screen or provider-maintained code, in that order of preference. Independent evidence can corroborate a finding. Record the URL and a short original explanation of what it supports. Avoid copied prose or imported lists. One unverified claim is enough to defer that claim. Keep investigation leads in RESEARCH.md outside the build input. Do not import another database without a redistribution, attribution, database-rights and license review.
 
 Each provider has a source dictionary. Each domain cites one or more local IDs. Use fieldSources for every declared normalization option (including false values), every explicit subdomains policy, and matchApex when false. Each mapping must cite at least one ID from that domain’s sources. A single document can support multiple fields. Build validation checks the references and requires aliases and their canonical domains to declare identical local-part normalization flags. Reviewers check that the cited passages support the claims. A provider-level source note must identify the facts it supports. An omitted `newAddresses`, `existingAddresses` or normalization flag indicates uncertainty, as does an `unknown` enum value. An explicit false for these flags records verified non-support. Regions describe a documented target market using ISO 3166-1 alpha-2 codes where possible. Headquarters, domain suffix or language alone cannot establish a market.

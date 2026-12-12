@@ -6,6 +6,8 @@
 4. Add regression cases for changed behavior, especially normalization collisions and near-miss domains. Run `npm run format` followed by `npm run check`. Inspect the actual package with `npm pack --dry-run`.
 5. In the PR, list affected providers and sources, actual verification dates, changes to flat exports, and policy or normalization impact. Never include private addresses or credentials.
 
+Pull request checks compare all TXT and CSV entries with the default policy and lookup metadata. The comparison job checks that Windows and Linux generate identical registry files. Use its Actions summary for current provider, domain rule and exact-domain counts.
+
 Monthly maintenance produces DNS/MX, NS, source-link and outdated-dependency reports and opens a review issue. Compare successive reports and follow up manually on possible ownership or source changes. Assess regional leads alongside these checks. Evidence changes go through normal review.
 
 ## Release

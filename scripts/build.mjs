@@ -4,7 +4,7 @@ import { isDeepStrictEqual } from "node:util";
 import { pathToFileURL } from "node:url";
 import Ajv from "ajv";
 import { domainName } from "../src/input.ts";
-
+import { hasDomainFact, isEvidenceURL } from "./evidence.mjs";
 import { visit } from "jsonc-parser";
 
 export function parseRecord(text) {
@@ -54,10 +54,9 @@ export function compile(records) {
       p.website,
       ...Object.values(p.sources).map((source) => source.url),
     ]) {
-      const url = new URL(value);
       assert(
-        url.protocol === "https:" && !url.username && !url.password,
-        "invalid public source URL",
+        isEvidenceURL(new URL(value)),
+        `invalid public source URL for ${p.id}`,
       );
     }
     const { domains: entries, ...metadata } = p;
@@ -82,12 +81,7 @@ export function compile(records) {
       }
       for (const [field, ids] of Object.entries(d.fieldSources ?? {})) {
         assert(
-          field
-            .split(".")
-            .reduce(
-              (v, k) => (v && Object.hasOwn(v, k) ? v[k] : undefined),
-              d,
-            ) !== undefined && ids.every((id) => d.sources.includes(id)),
+          hasDomainFact(d, field) && ids.every((id) => d.sources.includes(id)),
           `invalid field evidence ${field}`,
         );
       }
