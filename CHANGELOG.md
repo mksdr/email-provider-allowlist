@@ -2,6 +2,9 @@
 
 ## 0.1.0 — Unreleased
 
+- Run registry and package checks on Windows and Linux. Use LF checkouts so Git line-ending settings do not affect formatting checks.
+- Report HTTPS timeouts as `TimeoutError` and retain descriptive network error codes in maintenance reports.
+- Apply strict defaults to uncertain registered domains when JavaScript callers pass an unrecognized policy.
 - Recognize Firefox Relay masks at mozmail.com in lookup, strict policy and both flat exports. Custom masks still match one subdomain level.
 - Validate encoded IDN labels against the Unicode input rules and require a canonical IDNA round trip. Apply DNS and address byte limits after conversion so equivalent decomposed and composed domains match the same policy entries.
 - Trim surrounding whitespace in policy lists so CRLF-delimited block entries take effect. Reject canonical aliases with inconsistent local-part rules to keep normalization idempotent.

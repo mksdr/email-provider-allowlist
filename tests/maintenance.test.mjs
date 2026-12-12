@@ -12,10 +12,30 @@ test("observations preserve the underlying failure code", async () => {
   for (const [error, review] of [
     [{ cause: { code: "ENOTFOUND" }, code: "ERR_REQUEST" }, "ENOTFOUND"],
     [{ code: "ECONNRESET" }, "ECONNRESET"],
+    [{ cause: new Error(), code: "ERR_REQUEST" }, "ERR_REQUEST"],
+    [
+      { cause: new DOMException("", "CustomError"), code: "ABORT_ERR" },
+      "CustomError",
+    ],
+    [{ cause: { code: " " }, code: 23, name: "TimeoutError" }, "TimeoutError"],
+    [null, "UnknownError"],
     [new TypeError(), "TypeError"],
   ]) {
     assert.deepEqual(await observe(() => Promise.reject(error)), { review });
   }
+});
+
+test("HTTPS timeouts report the DOMException name", async (t) => {
+  const signal = AbortSignal.timeout(1);
+  t.mock.method(AbortSignal, "timeout", () => signal);
+  // Keep the event loop alive while the real timeout aborts a pending lookup.
+  t.mock.method(dns, "lookup", (_host, _options, done) => {
+    const timer = setTimeout(done, 1000, new Error("lookup did not abort"));
+    t.after(() => clearTimeout(timer));
+  });
+  assert.deepEqual(await observe(() => inspectLink(source)), {
+    review: "TimeoutError",
+  });
 });
 
 test("HTTPS lookup failures reach the review report", async (t) => {

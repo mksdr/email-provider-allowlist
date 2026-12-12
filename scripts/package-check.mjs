@@ -3,14 +3,25 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+
+function runNpm(args, cwd) {
+  const cli = process.env.npm_execpath;
+  const options = { cwd, encoding: "utf8" };
+  if (cli) return execFileSync(process.execPath, [cli, ...args], options);
+  if (process.platform === "win32") {
+    const bundled = path.join(
+      path.dirname(process.execPath),
+      "node_modules/npm/bin/npm-cli.js",
+    );
+    return execFileSync(process.execPath, [bundled, ...args], options);
+  }
+  return execFileSync("npm", args, options);
+}
+
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mail-package-"));
 try {
   const [pack] = JSON.parse(
-    execFileSync(
-      "npm",
-      ["pack", "--ignore-scripts", "--pack-destination", dir, "--json"],
-      { encoding: "utf8" },
-    ),
+    runNpm(["pack", "--ignore-scripts", "--pack-destination", dir, "--json"]),
   );
   const expected = [
     "LICENSE",
@@ -31,8 +42,7 @@ try {
     path.join(dir, "package.json"),
     '{"type":"module","private":true}',
   );
-  execFileSync(
-    "npm",
+  runNpm(
     [
       "install",
       "--offline",
@@ -41,7 +51,7 @@ try {
       "--no-fund",
       `./${pack.filename}`,
     ],
-    { cwd: dir },
+    dir,
   );
   const probe = `import assert from "node:assert/strict";
  import {classify} from "email-provider-allowlist";
@@ -67,8 +77,9 @@ const unsupported: EvidenceType = "unverified";
 `,
   );
   execFileSync(
-    path.resolve("node_modules/.bin/tsc"),
+    process.execPath,
     [
+      path.resolve("node_modules/typescript/bin/tsc"),
       "--noEmit",
       "--strict",
       "--module",

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import {
   lookup,
   classify,
@@ -382,7 +383,7 @@ test("explicit child boundaries, retired domains and restricted wildcard fixture
     };
     fs.writeFileSync(path.join(source, "gmail.json"), JSON.stringify(p));
     generate(source, out);
-    const api = await import(path.join(out, "index.js"));
+    const api = await import(pathToFileURL(path.join(out, "index.js")).href);
     assert.equal(api.isKnownDomain("masks.example"), false);
     assert.equal(api.isKnownDomain("alias.masks.example"), true);
     assert.equal(api.lookup("x.y.parent.example").kind, "mailbox");
@@ -397,10 +398,15 @@ test("explicit child boundaries, retired domains and restricted wildcard fixture
         api.evaluatePolicy(`sample@${name}`, { policy: "open" }),
         "deny",
       );
-    assert.equal(
-      api.evaluatePolicy("test@maybe.example", { policy: "balanced" }),
-      "review",
-    );
+    for (const policy of ["balanced", "open"])
+      assert.equal(
+        api.evaluatePolicy("test@maybe.example", { policy }),
+        "review",
+      );
+    for (const policy of [undefined, "strict", "STRICT", "typo", 1]) {
+      for (const domain of ["maybe.example", "unregistered.example"])
+        assert.equal(api.evaluatePolicy(`test@${domain}`, { policy }), "deny");
+    }
     assert.deepEqual(
       fs.readFileSync(path.join(out, "data/allowlist.txt"), "utf8"),
       "parent.example\n",

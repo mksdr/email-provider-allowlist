@@ -39,7 +39,9 @@ export function evaluatePolicy(
     r.serviceType !== "unknown"
   )
     return "allow";
-  return options.policy === "strict" || !options.policy ? "deny" : "review";
+  return options.policy === "balanced" || options.policy === "open"
+    ? "review"
+    : "deny";
 }
 
 export function isAllowed(input: string, options?: Options): boolean {

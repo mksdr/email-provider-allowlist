@@ -7,7 +7,14 @@ export async function observe(work) {
   try {
     return await work();
   } catch (error) {
-    return { review: error.cause?.code ?? error.code ?? error.name };
+    const cause = error?.cause;
+    const review = [
+      cause?.code,
+      cause instanceof DOMException ? cause.name : undefined,
+      error?.code,
+      error?.name,
+    ].find((value) => typeof value === "string" && value.trim());
+    return { review: review ?? "UnknownError" };
   }
 }
 
