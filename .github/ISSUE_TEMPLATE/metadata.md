@@ -6,7 +6,7 @@ labels: ""
 assignees: ""
 ---
 
-> **Security vulnerabilities** should be reported privately to git@mksdr.bid as described in [SECURITY.md](https://github.com/mksdr/email-provider-allowlist/security/policy). Do not post sensitive details in this public issue.
+> **Security vulnerabilities** should be reported privately to email_allowlist@mksdr.bid as described in [SECURITY.md](https://github.com/mksdr/email-provider-allowlist/security/policy). Do not post sensitive details in this public issue.
 
 Affected field, existing value and proposed correction.
 

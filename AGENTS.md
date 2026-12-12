@@ -15,6 +15,6 @@ Use strict TypeScript, small functions, UTF-8 and zero runtime dependencies. Dev
 
 Only add a domain after reading evidence of user address use. Record exactly what each source supports. Never guess domains, fabricate citations, advance verification dates without checking, weaken validation to make tests pass, or classify unknown domains as malicious. Do not collect personal information, contact user addresses, add tracking or introduce unnecessary dependencies. Never edit generated files. Preserve independently documented local-part case, dots, tag semantics and domain distinctions. For new normalization rules, test potential collisions as well as positive cases. Record significant design changes and reasons in the changelog or README.
 
-Scheduled checks report leads for human review. Changes require evidence and review. Never publish a package, push commits, create releases or change remote state without explicit owner approval. Preserve the existing MIT license and history. Use mksdr <git@mksdr.bid> for new project commits.
+Scheduled checks report leads for human review. Changes require evidence and review. Never publish a package, push commits, create releases or change remote state without explicit owner approval. Preserve the existing MIT license and history.
 
 The parser supports a restricted bare mailbox form, with IDN domains and ASCII local parts. The registry cannot prove ownership, deliverability, safety, coverage or user identity. It has uneven regional coverage. See DATA_POLICY.md and RESEARCH.md before broadening any match.
