@@ -1,0 +1,55 @@
+{
+  "name": "email-provider-allowlist",
+  "version": "0.1.0",
+  "description": "An evidence-based offline registry of email providers, domains and address rules.",
+  "main": "./dist/index.js",
+  "scripts": {
+    "validate": "node scripts/build.mjs --validate",
+    "generate": "node scripts/build.mjs",
+    "build": "npm run generate && tsc",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "biome lint src scripts tests",
+    "test": "npm run build && node --test tests/*.test.mjs tests/runtime-smoke.mjs",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && node scripts/package-check.mjs",
+    "prepack": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mksdr/email-provider-allowlist.git"
+  },
+  "author": "mksdr <git@mksdr.bid>",
+  "license": "(MIT AND CC0-1.0)",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/mksdr/email-provider-allowlist/issues"
+  },
+  "homepage": "https://github.com/mksdr/email-provider-allowlist#readme",
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "ajv": "8.20.0",
+    "jsonc-parser": "3.3.1",
+    "prettier": "3.10.2",
+    "typescript": "7.0.2"
+  },
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./data/*": "./dist/data/*",
+    "./schema": "./schemas/provider.schema.json"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "data/LICENSE",
+    "DATA_POLICY.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "RESEARCH.md"
+  ]
+}

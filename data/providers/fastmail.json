@@ -1,0 +1,813 @@
+{
+  "id": "fastmail",
+  "name": "Fastmail",
+  "website": "https://www.fastmail.com/",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://www.fastmail.help/hc/en-us/articles/6239365719055-What-domains-can-I-use-with-Fastmail",
+      "type": "official_documentation",
+      "note": "The global, EU and US sections explicitly list address domains available to customers on all plans. Server regions describe routing."
+    },
+    "addressing": {
+      "type": "official_documentation",
+      "url": "https://www.fastmail.help/hc/en-us/articles/360060591053-Plus-addressing-and-subdomain-addressing",
+      "note": "Plus tags deliver to the base alias. The subdomain form permits one level and requires an alias without dots or underscores."
+    }
+  },
+  "domains": {
+    "123mail.org": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "150mail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "150ml.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "16mail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "2-mail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "4email.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "50mail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "airpost.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "aliencamel.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "allmail.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "bestmail.us": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "cluemail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "elitemail.org": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "emailcorner.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "emailengine.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "emailengine.org": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "emailgroups.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "emailplus.org": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "emailuser.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "eml.cc": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "f-m.fm": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fast-email.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fast-mail.org": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastem.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastemail.us": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastemailer.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastest.cc": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastimap.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmail.ca": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmail.cn": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmail.co.uk": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmail.com": {
+      "status": "active",
+      "sources": ["guide", "addressing"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true,
+      "subdomains": {
+        "mode": "allowed",
+        "maxDepth": 1
+      },
+      "normalization": {
+        "stripPlusTag": true
+      },
+      "fieldSources": {
+        "normalization.stripPlusTag": ["addressing"],
+        "subdomains": ["addressing"]
+      }
+    },
+    "fastmail.com.au": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmail.de": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmail.es": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmail.fm": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmail.fr": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmail.im": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmail.in": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmail.jp": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmail.mx": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmail.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmail.nl": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmail.org": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmail.se": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmail.to": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmail.tw": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmail.uk": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmail.us": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmailbox.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fastmessaging.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fea.st": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fmail.co.uk": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fmailbox.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fmgirl.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "fmguy.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "foobox.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "foobox.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "ftml.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "h-mail.us": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "hailmail.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "imap-mail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "imap.cc": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "imapmail.org": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "immerbox.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "immermail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "inoutbox.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "internet-e-mail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "internet-mail.org": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "internetemails.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "internetmailing.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "jetemail.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "justemail.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "letterboxes.org": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "lifetimeaddress.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "mail-central.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "mail-page.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "mailas.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "mailbolt.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "mailc.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "mailcan.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "mailforce.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "mailhaven.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "mailingaddress.org": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "mailite.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "mailmight.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "mailnew.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "mailsent.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "mailservice.ms": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "mailup.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "mailworks.org": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "mailzone.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "ml1.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "mm.st": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "myfastmail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "mymacmail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "nospammail.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "onepost.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "ownmail.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "penguinmail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "permanentmail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "petml.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "pobox.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "postinbox.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "postpro.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "proinbox.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "promessage.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "realemail.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "reallyfast.biz": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "reallyfast.info": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "rushpost.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "sent.as": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "sent.at": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "sent.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "siemprebox.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "siempremail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "speedpost.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "speedymail.org": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "ssl-mail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "swift-mail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "the-fastest.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "the-quickest.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "theinternetemail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "veribox.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "veryfast.biz": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "veryspeedy.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "warpmail.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "xsmail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "yepmail.net": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "your-mail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    }
+  }
+}

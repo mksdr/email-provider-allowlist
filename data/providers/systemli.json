@@ -1,0 +1,33 @@
+{
+  "id": "systemli",
+  "name": "systemli",
+  "website": "https://www.systemli.org/en/service/mail/",
+  "serviceType": "mailbox",
+  "registration": "invite_only",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://www.systemli.org/en/service/mail/",
+      "type": "official_documentation",
+      "note": "Registration requires an invitation code. The mail features include unlimited username+keyword@systemli.org subaddresses."
+    },
+    "delivery": {
+      "url": "https://www.systemli.org/en/2014/06/29/protipp-monitor-your-user-data-with-your-email-account/",
+      "type": "official_documentation",
+      "note": "The online shop example shows mail to anna+onlineshop@systemli.org reaching the anna@systemli.org inbox with the tagged recipient still visible."
+    }
+  },
+  "domains": {
+    "systemli.org": {
+      "status": "active",
+      "sources": ["guide", "delivery"],
+      "verifiedOn": "2026-12-12",
+      "normalization": {
+        "stripPlusTag": true
+      },
+      "fieldSources": {
+        "normalization.stripPlusTag": ["guide", "delivery"]
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "xtra",
+  "name": "Xtra Mail",
+  "website": "https://www.spark.co.nz/help/get-more/xtra/xtra-mail-setup/",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://www.spark.co.nz/help/get-more/xtra/xtra-mail-setup/",
+      "type": "official_documentation",
+      "note": "IMAP and POP client setup identifies the full @xtra.co.nz mailbox address as the username."
+    }
+  },
+  "domains": {
+    "xtra.co.nz": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "existingAddresses": true
+    }
+  }
+}

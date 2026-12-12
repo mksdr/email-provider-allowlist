@@ -1,0 +1,28 @@
+{
+  "id": "mail-ru",
+  "name": "Почта Mail",
+  "website": "https://help.mail.ru/",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://help.mail.ru/mail/account/signup/",
+      "type": "official_documentation",
+      "note": "Mailbox registration explains name@vk.com and NAME@vk.com designate the same mailbox."
+    }
+  },
+  "domains": {
+    "vk.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "normalization": {
+        "lowercaseLocalPart": true
+      },
+      "fieldSources": {
+        "normalization.lowercaseLocalPart": ["guide"]
+      }
+    }
+  }
+}

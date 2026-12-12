@@ -1,0 +1,48 @@
+name: Validate registry
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run validate
+      - run: npm run check
+      - name: Save registry for cross-platform comparison
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: registry-${{ runner.os }}
+          path: |
+            dist/registry.js
+            dist/data/*
+          if-no-files-found: error
+          retention-days: 1
+
+  compare:
+    if: github.event_name == 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: registry-*
+      - name: Compare generated files and summarize the registry
+        run: |
+          diff -qr registry-Linux registry-Windows
+          cd registry-Linux/data
+          providers=$(jq length providers.json)
+          domains=$(jq length domains.json)
+          exact=$(wc -l < allowlist.txt)
+          echo "Windows and Linux generated identical files for $providers providers, $domains domain rules and $exact exact domains." >> "$GITHUB_STEP_SUMMARY"

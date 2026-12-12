@@ -1,0 +1,36 @@
+{
+  "id": "simplelogin",
+  "name": "SimpleLogin",
+  "website": "https://simplelogin.io/",
+  "serviceType": "forwarding",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://simplelogin.io/docs/subdomain/new/",
+      "type": "official_documentation",
+      "note": "The guide shows a user choosing my-sub and creating aliases at my-sub.aleeas.com."
+    },
+    "create": {
+      "url": "https://simplelogin.io/docs/getting-started/create-alias/",
+      "type": "official_documentation",
+      "note": "The UUID alias example uses the exact domain aleeas.com."
+    }
+  },
+  "domains": {
+    "aleeas.com": {
+      "status": "active",
+      "sources": ["create", "guide"],
+      "verifiedOn": "2026-12-12",
+      "matchApex": true,
+      "subdomains": {
+        "mode": "allowed",
+        "maxDepth": 1
+      },
+      "fieldSources": {
+        "matchApex": ["create"],
+        "subdomains": ["guide"]
+      }
+    }
+  }
+}

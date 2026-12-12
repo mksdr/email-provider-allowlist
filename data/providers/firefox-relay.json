@@ -1,0 +1,57 @@
+{
+  "id": "firefox-relay",
+  "name": "Firefox Relay",
+  "website": "https://relay.firefox.com/",
+  "serviceType": "forwarding",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "settings": {
+      "url": "https://github.com/mozilla/fx-private-relay/blob/0bea522f23a2025c9a4cc9c736e6a8408f328e87/privaterelay/settings.py#L433",
+      "type": "official_code",
+      "note": "Mozilla sets mozmail.com as the default value of MOZMAIL_DOMAIN."
+    },
+    "default-domain": {
+      "url": "https://github.com/mozilla/fx-private-relay/blob/0bea522f23a2025c9a4cc9c736e6a8408f328e87/emails/models.py#L45-L49",
+      "type": "official_code",
+      "note": "default_domain_numerical selects MOZMAIL_DOMAIN for the default Relay address domain."
+    },
+    "relay-address": {
+      "url": "https://github.com/mozilla/fx-private-relay/blob/0bea522f23a2025c9a4cc9c736e6a8408f328e87/emails/models.py#L88-L93",
+      "type": "official_code",
+      "note": "RelayAddress uses default_domain_numerical as the default for its domain field."
+    },
+    "masks": {
+      "url": "https://github.com/mozilla/fx-private-relay/blob/0bea522f23a2025c9a4cc9c736e6a8408f328e87/emails/models.py#L191-L200",
+      "type": "official_code",
+      "note": "RelayAddress.full_address joins the address and the selected domain with @, without adding a subdomain."
+    },
+    "guide": {
+      "url": "https://support.mozilla.org/en-US/kb/register-your-own-domain-firefox-relay-premium",
+      "type": "official_documentation",
+      "note": "Mozilla describes custom masks with a chosen label under mozmail.com, such as shopping@exampledomain.mozmail.com. This example covers only the subdomain."
+    }
+  },
+  "domains": {
+    "mozmail.com": {
+      "status": "active",
+      "sources": [
+        "settings",
+        "default-domain",
+        "relay-address",
+        "masks",
+        "guide"
+      ],
+      "verifiedOn": "2026-12-12",
+      "matchApex": true,
+      "subdomains": {
+        "mode": "allowed",
+        "maxDepth": 1
+      },
+      "fieldSources": {
+        "subdomains": ["guide"],
+        "matchApex": ["settings", "default-domain", "relay-address", "masks"]
+      }
+    }
+  }
+}

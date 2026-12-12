@@ -1,0 +1,32 @@
+{
+  "id": "terra",
+  "name": "Terra Mail",
+  "website": "https://mail.terra.com.br/",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://servicos.terra.com.br/para-voce/terra-mail/ajuda/configurando-outlook/",
+      "type": "official_documentation",
+      "note": "Steps 2–5 show how existing @terra.com.br account holders can use their address and password to receive mail via IMAP and send it via SMTP in Outlook."
+    },
+    "plans": {
+      "url": "https://servicos.terra.com.br/para-voce/terra-mail/",
+      "type": "official_website",
+      "note": "Terra offers mailbox subscriptions and provides Outlook support for @terra.com.br accounts, documenting active service for this domain."
+    }
+  },
+  "domains": {
+    "terra.com.br": {
+      "status": "active",
+      "sources": ["guide", "plans"],
+      "fieldSources": {
+        "status": ["plans"],
+        "existingAddresses": ["guide"]
+      },
+      "verifiedOn": "2026-12-12",
+      "existingAddresses": true
+    }
+  }
+}

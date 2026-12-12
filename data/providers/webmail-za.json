@@ -1,0 +1,28 @@
+{
+  "id": "webmail-za",
+  "name": "Webmail.co.za",
+  "website": "https://www.webmail.co.za/",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "paid",
+  "sources": {
+    "guide": {
+      "url": "https://www.webmail.co.za/faq",
+      "type": "official_documentation",
+      "note": "The account closure and reactivation answers explain that existing Webmail.co.za addresses can continue under a paid subscription. The December 2022 cutoff applied to unsubscribed accounts. The mail client settings identify @webmail.co.za as the address suffix."
+    },
+    "terms": {
+      "url": "https://www.webmail.co.za/terms-of-service",
+      "type": "official_documentation",
+      "note": "Sections 3 and 4 describe an active mailbox service for paying subscribers and allow a closed address to be reused for a new account after 12 months. General signup availability is unspecified."
+    }
+  },
+  "domains": {
+    "webmail.co.za": {
+      "status": "active",
+      "sources": ["guide", "terms"],
+      "verifiedOn": "2026-12-12",
+      "existingAddresses": true
+    }
+  }
+}

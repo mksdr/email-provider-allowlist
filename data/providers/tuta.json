@@ -1,0 +1,23 @@
+{
+  "id": "tuta",
+  "name": "Tuta Mail",
+  "website": "https://tuta.com/email",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://tuta.com/blog/tutanota-is-now-tuta",
+      "type": "official_website",
+      "note": "The mailbox rebranding announcement describes registering a Revolutionary account with a @tuta.com address."
+    }
+  },
+  "domains": {
+    "tuta.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    }
+  }
+}

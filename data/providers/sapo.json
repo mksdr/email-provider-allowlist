@@ -1,0 +1,23 @@
+{
+  "id": "sapo",
+  "name": "SAPO Mail",
+  "website": "https://mail.sapo.pt/",
+  "serviceType": "mailbox",
+  "registration": "public",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://mail.sapo.pt/registo/",
+      "type": "official_signup",
+      "note": "The public SAPO Mail registration form pairs the email field with a fixed @sapo.pt suffix and checks availability for new addresses."
+    }
+  },
+  "domains": {
+    "sapo.pt": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-12",
+      "newAddresses": true
+    }
+  }
+}

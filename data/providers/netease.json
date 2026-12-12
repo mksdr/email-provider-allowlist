@@ -1,0 +1,40 @@
+{
+  "id": "netease",
+  "name": "网易免费邮箱",
+  "website": "https://mail.163.com/",
+  "serviceType": "mailbox",
+  "registration": "public",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://mail.163.com/register/index.htm",
+      "type": "official_signup",
+      "note": "The current signup frontend renders these three suffixes in the domain selector."
+    },
+    "selector": {
+      "url": "https://mimg.127.net/freemail/register/static/js/index.02997ff0.js",
+      "note": "Rendered domain-select options in the registration page bundle.",
+      "type": "official_code"
+    }
+  },
+  "domains": {
+    "163.com": {
+      "status": "active",
+      "sources": ["guide", "selector"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "126.com": {
+      "status": "active",
+      "sources": ["guide", "selector"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    },
+    "yeah.net": {
+      "status": "active",
+      "sources": ["guide", "selector"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    }
+  }
+}

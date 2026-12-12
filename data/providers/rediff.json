@@ -1,0 +1,23 @@
+{
+  "id": "rediff",
+  "name": "Rediffmail",
+  "website": "https://mail.rediff.com/",
+  "serviceType": "mailbox",
+  "registration": "public",
+  "pricing": "unknown",
+  "sources": {
+    "guide": {
+      "url": "https://register.rediff.com/register/register.php",
+      "type": "official_signup",
+      "note": "Choose a Rediffmail ID displays the fixed address suffix."
+    }
+  },
+  "domains": {
+    "rediffmail.com": {
+      "status": "active",
+      "sources": ["guide"],
+      "verifiedOn": "2026-12-09",
+      "newAddresses": true
+    }
+  }
+}

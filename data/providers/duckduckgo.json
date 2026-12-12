@@ -1,0 +1,28 @@
+{
+  "id": "duckduckgo",
+  "name": "DuckDuckGo Email Protection",
+  "website": "https://duckduckgo.com/email/",
+  "serviceType": "forwarding",
+  "registration": "public",
+  "pricing": "free",
+  "sources": {
+    "guide": {
+      "url": "https://duckduckgo.com/duckduckgo-help-pages/email-protection/what-is-duckduckgo-email-protection",
+      "type": "official_documentation",
+      "note": "DuckDuckGo describes free email forwarding and explains how to sign up through its browsers or desktop extension."
+    },
+    "address": {
+      "url": "https://duckduckgo.com/duckduckgo-help-pages/email-protection/duck-addresses/how-do-i-get-an-address",
+      "type": "official_documentation",
+      "note": "Users choose a personal @duck.com address at signup and receive forwarded mail in their existing inbox."
+    }
+  },
+  "domains": {
+    "duck.com": {
+      "status": "active",
+      "sources": ["guide", "address"],
+      "verifiedOn": "2026-12-12",
+      "newAddresses": true
+    }
+  }
+}
