@@ -14,7 +14,10 @@ export function evaluatePolicy(
   const r = classify(input);
   if (r.kind === "invalid") return "deny";
   const matches = (items?: readonly string[]) =>
-    items?.some((item) => domainName(item) === r.domain);
+    items?.some(
+      (item) =>
+        typeof item === "string" && domainName(item.trim()) === r.domain,
+    );
   if (matches(options.blockDomains)) return "deny";
   if (matches(options.allowDomains)) return "allow";
   if (r.kind === "unknown")

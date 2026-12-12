@@ -7,21 +7,21 @@
   "pricing": "unknown",
   "sources": {
     "guide": {
-      "url": "https://support.apple.com/en-us/118230",
+      "url": "https://support.apple.com/en-gb/118230",
       "type": "official_documentation",
-      "note": "Account creation and migration dates determine which address endings a current user can use."
+      "note": "iCloud Mail provides @icloud.com mailboxes. Account creation and migration dates determine which older address endings remain available."
     },
     "relay": {
       "type": "official_documentation",
       "url": "https://developer.apple.com/documentation/signinwithapple/communicating-using-the-private-email-relay-service",
-      "note": "Private relay addresses end in private.icloud.com, privaterelay.appleid.com or icloud.com and route to a verified address. icloud.com also serves ordinary mailboxes."
+      "note": "The Sign in with Apple overview lists @private.icloud.com, @privaterelay.appleid.com and @icloud.com as private relay address endings and describes forwarding to a verified Apple Account email address."
     }
   },
   "domains": {
     "icloud.com": {
       "status": "active",
       "sources": ["guide", "relay"],
-      "verifiedOn": "2026-12-09",
+      "verifiedOn": "2026-12-12",
       "newAddresses": true,
       "serviceType": "hybrid",
       "fieldSources": {
@@ -31,14 +31,14 @@
     "me.com": {
       "status": "legacy",
       "sources": ["guide"],
-      "verifiedOn": "2026-12-09",
+      "verifiedOn": "2026-12-12",
       "existingAddresses": true,
       "newAddresses": false
     },
     "mac.com": {
       "status": "legacy",
       "sources": ["guide"],
-      "verifiedOn": "2026-12-09",
+      "verifiedOn": "2026-12-12",
       "existingAddresses": true,
       "newAddresses": false
     },
@@ -46,13 +46,13 @@
       "status": "active",
       "serviceType": "forwarding",
       "sources": ["relay"],
-      "verifiedOn": "2026-12-09"
+      "verifiedOn": "2026-12-12"
     },
     "privaterelay.appleid.com": {
       "status": "active",
       "serviceType": "forwarding",
       "sources": ["relay"],
-      "verifiedOn": "2026-12-09"
+      "verifiedOn": "2026-12-12"
     }
   }
 }

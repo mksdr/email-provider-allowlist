@@ -43,6 +43,7 @@ Rows are leads outside the build. The recorded outcome describes the reviewed pa
 | Kakao Mail         | Service documented. Verify assigned suffix.                                    | [Source](https://www.kakaocorp.com/page/service/service/KakaoMail) |
 | Daum and Hanmail   | Login landing page only. Verify continued receipt and new issuance separately. | [Source](https://mail.daum.net/)                                   |
 | Nate               | Legacy Empas sign-in documented. Confirm nate.com separately.                  | [Source](https://mail.nate.com/)                                   |
+| HiNet              | Verify each numbered address suffix beyond ms1.hinet.net individually.         | [Source](https://lib.webmail.hinet.net/statement/login_info.htm)   |
 | Yahoo Japan        | Verification challenge                                                         | [Source](https://mail.yahoo.co.jp/)                                |
 | GMX                | Distinguish branded address suffixes from custom domains.                      | [Source](https://www.gmx.net/mail/)                                |
 | WEB.DE             | Distinguish FreeMail from custom-domain products.                              | [Source](https://web.de/email/)                                    |
@@ -52,6 +53,7 @@ Rows are leads outside the build. The recorded outcome describes the reviewed pa
 | BOL, Brazil        | Portal alone insufficient                                                      | [Source](https://www.bol.uol.com.br/)                              |
 | UOL, Brazil        | Verify under current signup terms.                                             | [Source](https://email.uol.com.br/)                                |
 | Walla, Israel      | Verify current mailbox operation.                                              | [Source](https://mail.walla.co.il/)                                |
+| Webmail.co.za      | Verify signup for new addresses beyond reuse of closed accounts.               | [Source](https://www.webmail.co.za/terms-of-service)               |
 | Telkom, Indonesia  | Portal unavailable                                                             | [Source](https://mail.telkom.net/)                                 |
 
 ## Input standards

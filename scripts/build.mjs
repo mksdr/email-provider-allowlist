@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { isDeepStrictEqual } from "node:util";
 import { pathToFileURL } from "node:url";
 import Ajv from "ajv";
 import { domainName } from "../src/input.ts";
@@ -104,8 +105,8 @@ export function compile(records) {
     }
   }
   for (const [name, d] of Object.entries(domains)) {
-    const target = d.normalization?.canonicalDomain;
-    if (target)
+    const { canonicalDomain: target, ...aliasRules } = d.normalization ?? {};
+    if (target) {
       assert(
         target !== name &&
           domains[target]?.providerId === d.providerId &&
@@ -113,6 +114,11 @@ export function compile(records) {
           !domains[target].normalization?.canonicalDomain,
         `invalid canonical domain ${target}`,
       );
+      assert(
+        isDeepStrictEqual(aliasRules, domains[target].normalization ?? {}),
+        `normalization mismatch between ${name} and ${target}`,
+      );
+    }
   }
   return canonical({ providers, domains });
 }

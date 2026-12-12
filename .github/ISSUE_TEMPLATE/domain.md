@@ -6,8 +6,10 @@ labels: ""
 assignees: ""
 ---
 
+> **Security vulnerabilities** should be reported privately to git@mksdr.bid as described in [SECURITY.md](https://github.com/mksdr/email-provider-allowlist/security/policy). Do not post sensitive details in this public issue.
+
 Exact address domain, provider ID and issuance or existing-user evidence.
 
-## Evidence or reproduction
+## Evidence
 
-Link the official passage supporting each proposed fact and state when you checked it. For a code bug, include reproducible steps and the observed behavior. Use synthetic addresses and omit credentials.
+Link the official passage supporting each proposed fact and state when you checked it. Use synthetic addresses and omit credentials.

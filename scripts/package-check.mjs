@@ -53,10 +53,17 @@ try {
   fs.writeFileSync(
     path.join(dir, "consumer.ts"),
     `
-import {classify, type Result, type ServiceType} from "email-provider-allowlist";
+import {classify, type Provider, type Result, type ServiceType} from "email-provider-allowlist";
 const result: Result=classify("sample@gmail.com");
 const service: ServiceType | undefined="serviceType" in result ? result.serviceType : undefined;
 void service;
+type EvidenceType = Provider["sources"][string]["type"];
+const evidence: Record<EvidenceType, true> = {
+  official_documentation: true, official_website: true, official_signup: true,
+  official_code: true, independent: true
+};
+// @ts-expect-error Unsupported source types must fail at compile time.
+const unsupported: EvidenceType = "unverified";
 `,
   );
   execFileSync(

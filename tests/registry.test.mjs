@@ -82,6 +82,8 @@ test("only documented transformations, opt-in and idempotent", () => {
     ["A.lice+tag@pm.me", "A.lice@pm.me"],
     ["A.b+t@x.example", "A.b+t@x.example"],
     ["a+b@disroot.org", "a@disroot.org"],
+    ["user+keyword@systemli.org", "user@systemli.org"],
+    ["U.ser+keyword@systemli.org", "U.ser@systemli.org"],
     ["User@me.com", "User@me.com"],
     ["A.B@vk.com", "a.b@vk.com"],
     ["a+z@x.anonaddy.com", "a+z@x.anonaddy.com"],
@@ -122,13 +124,15 @@ test("policy precedence and tri-state decisions", () => {
   ])
     assert.equal(evaluatePolicy("a@school.example", { policy }), want);
   assert.equal(
-    evaluatePolicy("a@school.example", { allowDomains: ["SCHOOL.EXAMPLE"] }),
+    evaluatePolicy("a@school.example", {
+      allowDomains: [" SCHOOL.EXAMPLE\r\n"],
+    }),
     "allow",
   );
   assert.equal(
     evaluatePolicy("a@gmail.com", {
       allowDomains: ["gmail.com"],
-      blockDomains: ["gmail.com"],
+      blockDomains: [" GMAIL.COM\r\n"],
     }),
     "deny",
   );
@@ -141,14 +145,13 @@ const gmail = JSON.parse(fs.readFileSync("data/providers/gmail.json"));
 test("sensitive rules require evidence for each declared field", () => {
   const fixture = structuredClone(gmail);
   const domain = fixture.domains["googlemail.com"];
-  domain.normalization.lowercaseLocalPart = false;
+  for (const record of Object.values(fixture.domains)) {
+    record.normalization.lowercaseLocalPart = false;
+    record.fieldSources["normalization.lowercaseLocalPart"] = ["guide"];
+  }
   domain.subdomains = { mode: "allowed", maxDepth: 1 };
   domain.matchApex = false;
-  for (const field of [
-    "normalization.lowercaseLocalPart",
-    "subdomains",
-    "matchApex",
-  ]) {
+  for (const field of ["subdomains", "matchApex"]) {
     domain.fieldSources[field] = ["guide"];
   }
   compile([fixture]);
@@ -164,33 +167,60 @@ test("sensitive rules require evidence for each declared field", () => {
   domain.fieldSources.subdomains = [];
   assert.throws(() => compile([fixture]), /minItems/);
 });
+test("aliases and canonical domains must agree on local-part rules", () => {
+  for (const name of ["gmail.com", "googlemail.com"]) {
+    const fixture = structuredClone(gmail);
+    const domain = fixture.domains[name];
+    delete domain.normalization.ignoreDots;
+    delete domain.fieldSources["normalization.ignoreDots"];
+    assert.throws(() => compile([fixture]), {
+      message: "normalization mismatch between googlemail.com and gmail.com",
+    });
+  }
+});
 test("schema, evidence and domain integrity", () => {
-  for (const mutate of [
-    (p) => {
-      p.serviceType = "alias";
-    },
-    (p) => {
-      p.domains["gmail.com"].sources = ["missing"];
-    },
-    (p) => {
-      p.domains["gmail.com"].verifiedOn = "2026-02-30";
-    },
-    (p) => {
-      p.domains["gmail.com"].normalization.canonicalDomain = "missing.example";
-      p.domains["gmail.com"].fieldSources["normalization.canonicalDomain"] = [
-        "guide",
-      ];
-    },
-    (p) => {
-      p.domains["a..com"] = p.domains["gmail.com"];
-    },
-    (p) => {
-      p.domains["gmail.com"].providerId = "other";
-    },
+  for (const [expected, mutate] of [
+    [
+      /"instancePath":"\/serviceType".*"keyword":"enum"/,
+      (p) => {
+        p.serviceType = "alias";
+      },
+    ],
+    [
+      /unknown evidence gmail\.com/,
+      (p) => {
+        p.domains["gmail.com"].sources = ["missing"];
+      },
+    ],
+    [
+      /invalid review date/,
+      (p) => {
+        p.domains["gmail.com"].verifiedOn = "2026-02-30";
+      },
+    ],
+    [
+      /invalid canonical domain missing\.example/,
+      (p) => {
+        p.domains["googlemail.com"].normalization.canonicalDomain =
+          "missing.example";
+      },
+    ],
+    [
+      /invalid domain a\.\.com/,
+      (p) => {
+        p.domains["a..com"] = p.domains["gmail.com"];
+      },
+    ],
+    [
+      /"additionalProperty":"providerId"/,
+      (p) => {
+        p.domains["gmail.com"].providerId = "other";
+      },
+    ],
   ]) {
     const p = structuredClone(gmail);
     mutate(p);
-    assert.throws(() => compile([p]));
+    assert.throws(() => compile([p]), expected);
   }
   assert.throws(
     () => compile([gmail, { ...gmail, id: "second" }]),

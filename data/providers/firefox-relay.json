@@ -7,16 +7,16 @@
   "pricing": "unknown",
   "sources": {
     "guide": {
-      "url": "https://relay.firefox.com/",
-      "type": "official_website",
-      "note": "The personal email domain feature demonstrates masks under yourdomain.mozmail.com."
+      "url": "https://support.mozilla.org/en-US/kb/register-your-own-domain-firefox-relay-premium",
+      "type": "official_documentation",
+      "note": "Mozilla describes custom masks with a chosen label under mozmail.com, such as shopping@exampledomain.mozmail.com. This example covers only the subdomain."
     }
   },
   "domains": {
     "mozmail.com": {
       "status": "active",
       "sources": ["guide"],
-      "verifiedOn": "2026-12-09",
+      "verifiedOn": "2026-12-12",
       "matchApex": false,
       "subdomains": {
         "mode": "allowed",

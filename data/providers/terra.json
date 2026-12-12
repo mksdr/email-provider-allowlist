@@ -7,16 +7,16 @@
   "pricing": "unknown",
   "sources": {
     "guide": {
-      "url": "https://servicos.terra.com.br/para-voce/terra-mail",
-      "type": "official_website",
-      "note": "The Outlook setup tutorial describes a consumer email account ending in @terra.com.br."
+      "url": "https://servicos.terra.com.br/para-voce/terra-mail/ajuda/configurando-outlook/",
+      "type": "official_documentation",
+      "note": "Step 2 of the Terra Mail Outlook setup guide tells users to enter their @terra.com.br address."
     }
   },
   "domains": {
     "terra.com.br": {
       "status": "active",
       "sources": ["guide"],
-      "verifiedOn": "2026-12-09",
+      "verifiedOn": "2026-12-12",
       "existingAddresses": true
     }
   }

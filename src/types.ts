@@ -1,5 +1,11 @@
 export type ServiceType =
   "mailbox" | "forwarding" | "hybrid" | "disposable" | "unknown";
+export type SourceType =
+  | "official_documentation"
+  | "official_website"
+  | "official_signup"
+  | "official_code"
+  | "independent";
 export interface Provider {
   id: string;
   name: string;
@@ -9,14 +15,19 @@ export interface Provider {
   pricing: "free" | "paid" | "freemium" | "unknown";
   tags?: string[];
   regions?: string[];
-  sources: Record<string, { url: string; type: string; note: string }>;
+  sources: Record<string, { url: string; type: SourceType; note: string }>;
 }
+/**
+ * Omitted address and normalization flags mean support is unknown.
+ * Only explicitly enabled transformations are applied.
+ */
 export interface Domain {
   providerId: string;
   status: "active" | "legacy" | "deprecated" | "inactive" | "unknown";
   serviceType?: ServiceType;
   newAddresses?: boolean;
   existingAddresses?: boolean;
+  /** Defaults to true. Set to false for subdomain-only records. */
   matchApex?: boolean;
   subdomains?:
     | {

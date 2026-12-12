@@ -9,14 +9,14 @@
     "guide": {
       "url": "https://lib.webmail.hinet.net/statement/login_info.htm",
       "type": "official_documentation",
-      "note": "The personal mailbox login instructions give an @ms1.hinet.net example. Additional numbered domains are left for individual verification."
+      "note": "The personal mailbox login instructions use an @ms1.hinet.net address to show how to enter the username."
     }
   },
   "domains": {
     "ms1.hinet.net": {
       "status": "active",
       "sources": ["guide"],
-      "verifiedOn": "2026-12-09",
+      "verifiedOn": "2026-12-12",
       "existingAddresses": true
     }
   }

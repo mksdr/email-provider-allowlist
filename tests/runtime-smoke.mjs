@@ -6,13 +6,28 @@ import {
   lookup,
   normalize,
 } from "../dist/index.js";
-const checks = [
-  isAllowed("example@aleeas.com") === true,
-  classify("sample@duck.com").kind === "forwarding",
-  lookup("例え.jp").kind === "unknown",
-  lookup("sub.gmail.com").kind === "unknown",
-  evaluatePolicy("example@school.example", { policy: "balanced" }) === "review",
-  normalize("t.e.st+tag@gmail.com") === "test@gmail.com",
-  getProvider("tuta")?.id === "tuta",
-];
-if (checks.includes(false)) throw new Error("Runtime smoke check failed");
+
+function check(label, actual, expected) {
+  if (actual !== expected)
+    throw new Error(`${label}: expected ${expected}, got ${actual}`);
+}
+
+check("SimpleLogin alias", isAllowed("example@aleeas.com"), true);
+check(
+  "DuckDuckGo classification",
+  classify("sample@duck.com").kind,
+  "forwarding",
+);
+check("IDN lookup", lookup("例え.jp").kind, "unknown");
+check("Gmail subdomain", lookup("sub.gmail.com").kind, "unknown");
+check(
+  "Balanced policy",
+  evaluatePolicy("example@school.example", { policy: "balanced" }),
+  "review",
+);
+check(
+  "Gmail normalization",
+  normalize("t.e.st+tag@gmail.com"),
+  "test@gmail.com",
+);
+check("Provider lookup", getProvider("tuta")?.id, "tuta");

@@ -6,8 +6,20 @@ labels: ""
 assignees: ""
 ---
 
-Package and runtime versions, minimal synthetic reproduction and expected result.
+> **Security vulnerabilities** should be reported privately to git@mksdr.bid as described in [SECURITY.md](https://github.com/mksdr/email-provider-allowlist/security/policy). Do not post sensitive details in this public issue.
 
-## Evidence or reproduction
+## Environment
 
-Link the official passage supporting each proposed fact and state when you checked it. For a code bug, include reproducible steps and the observed behavior. Use synthetic addresses and omit credentials.
+Include the package name and version, runtime and version, and operating system.
+
+## Steps to reproduce
+
+Provide a minimal code example and the steps to run it. Use synthetic addresses and omit credentials and personal data.
+
+## Expected behavior
+
+What result did you expect?
+
+## Observed behavior
+
+What result or error did you see?

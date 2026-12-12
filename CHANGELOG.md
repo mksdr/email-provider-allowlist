@@ -2,6 +2,10 @@
 
 ## 0.1.0 — Unreleased
 
+- Trim surrounding whitespace in policy lists so CRLF-delimited block entries take effect. Reject canonical aliases with inconsistent local-part rules to keep normalization idempotent.
+- Restrict maintenance link checks to public HTTPS destinations on each redirect and preserve network error codes for review.
+
+- Opt-in normalization strips plus tags at systemli.org while preserving dots and letter case in the base local part.
 - Require field-specific citations for normalization options, subdomain policies and subdomain-only matching. Opt-in normalization now removes plus tags on proton.me, protonmail.com and pm.me.
 
 - Use evaluatePolicy for three-way decisions and isAllowed for boolean checks. Include SimpleLogin aliases issued directly at aleeas.com in exact-domain exports.

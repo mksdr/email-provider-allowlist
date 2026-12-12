@@ -54,10 +54,12 @@ if (decision === "review") {
 | Unknown domain                       | deny             | review   | allow |
 | Invalid address                      | deny             | deny     | deny  |
 
-After parsing, an exact `blockDomains` entry takes precedence over `allowDomains`. An explicit allow overrides service and status filters. The preset handles unregistered domains. For registered domains, `serviceTypes` can narrow the selection. Inactive or explicitly unusable records and known disposable services return deny. Active mailbox, forwarding and hybrid services qualify, as do records documenting continued use. Other uncertain records return deny under strict and review otherwise.
+Surrounding whitespace is trimmed from entries in both domain lists. After parsing, an exact `blockDomains` entry takes precedence over `allowDomains`. An explicit allow overrides service and status filters. The preset handles unregistered domains. For registered domains, `serviceTypes` can narrow the selection. Inactive or explicitly unusable records and known disposable services return deny. Active mailbox, forwarding and hybrid services qualify, as do records documenting continued use. Other uncertain records return deny under strict and review otherwise.
 
 ```js
-evaluatePolicy(address, {
+import { evaluatePolicy } from "email-provider-allowlist";
+
+evaluatePolicy("student@school.example", {
   policy: "balanced",
   allowDomains: ["school.example"],
   blockDomains: ["blocked.example"], // may come from a separate local list

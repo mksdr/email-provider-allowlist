@@ -9,7 +9,7 @@
     "guide": {
       "url": "https://simplelogin.io/docs/subdomain/new/",
       "type": "official_documentation",
-      "note": "New subdomain instructions demonstrate aliases under a user-selected label."
+      "note": "The guide shows a user choosing my-sub and creating aliases at my-sub.aleeas.com."
     },
     "create": {
       "url": "https://simplelogin.io/docs/getting-started/create-alias/",
@@ -21,7 +21,7 @@
     "aleeas.com": {
       "status": "active",
       "sources": ["create", "guide"],
-      "verifiedOn": "2026-12-09",
+      "verifiedOn": "2026-12-12",
       "matchApex": true,
       "subdomains": {
         "mode": "allowed",

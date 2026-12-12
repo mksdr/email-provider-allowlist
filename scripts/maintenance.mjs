@@ -1,6 +1,7 @@
-// Operator-only observations, limited to public registry domains and evidence.
+// Scheduled and manual observations, limited to public registry domains and evidence.
 import { Resolver } from "node:dns/promises";
 import fs from "node:fs";
+import { inspectLink, observe } from "./observations.mjs";
 const resolver = new Resolver({ timeout: 2500, tries: 2 });
 const load = (name) =>
   JSON.parse(
@@ -9,13 +10,6 @@ const load = (name) =>
 const domains = load("domains"),
   providers = load("providers");
 const observed = { date: new Date().toISOString(), dns: {}, links: {} };
-async function observe(work) {
-  try {
-    return await work();
-  } catch (error) {
-    return { review: error.code ?? error.name };
-  }
-}
 const names = Object.keys(domains);
 for (let i = 0; i < names.length; i += 8) {
   await Promise.all(
@@ -34,9 +28,5 @@ const urls = new Set(
   ),
 );
 for (const url of urls)
-  observed.links[url] = await observe(async () => {
-    const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
-    await response.body?.cancel();
-    return { status: response.status, finalURL: response.url };
-  });
+  observed.links[url] = await observe(() => inspectLink(url));
 console.log(JSON.stringify(observed, null, 2));
