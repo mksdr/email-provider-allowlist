@@ -2,6 +2,8 @@
 
 ## 0.1.0 — Unreleased
 
+- Recognize Firefox Relay masks at mozmail.com in lookup, strict policy and both flat exports. Custom masks still match one subdomain level.
+- Validate encoded IDN labels against the Unicode input rules and require a canonical IDNA round trip. Apply DNS and address byte limits after conversion so equivalent decomposed and composed domains match the same policy entries.
 - Trim surrounding whitespace in policy lists so CRLF-delimited block entries take effect. Reject canonical aliases with inconsistent local-part rules to keep normalization idempotent.
 - Restrict maintenance link checks to public HTTPS destinations on each redirect and preserve network error codes for review.
 

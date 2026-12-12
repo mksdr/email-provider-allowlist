@@ -19,6 +19,10 @@ check(
   "forwarding",
 );
 check("IDN lookup", lookup("例え.jp").kind, "unknown");
+check("Encoded IDN", lookup("xn--r8jz45g.jp").domain, "xn--r8jz45g.jp");
+check("Invalid Punycode", lookup("xn--z.fastmail.com").kind, "invalid");
+check("Encoded joiner", isAllowed("test@xn--1ug.anonaddy.com"), false);
+check("Firefox Relay mask", isAllowed("example12@mozmail.com"), true);
 check("Gmail subdomain", lookup("sub.gmail.com").kind, "unknown");
 check(
   "Balanced policy",

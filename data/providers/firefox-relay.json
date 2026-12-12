@@ -6,6 +6,16 @@
   "registration": "unknown",
   "pricing": "unknown",
   "sources": {
+    "settings": {
+      "url": "https://github.com/mozilla/fx-private-relay/blob/0bea522f23a2025c9a4cc9c736e6a8408f328e87/privaterelay/settings.py#L433",
+      "type": "official_code",
+      "note": "Mozilla sets mozmail.com as the default value of MOZMAIL_DOMAIN."
+    },
+    "masks": {
+      "url": "https://github.com/mozilla/fx-private-relay/blob/0bea522f23a2025c9a4cc9c736e6a8408f328e87/emails/models.py#L45-L200",
+      "type": "official_code",
+      "note": "RelayAddress defaults to MOZMAIL_DOMAIN and builds a random mask as the generated address followed by @ and the domain, without a custom subdomain."
+    },
     "guide": {
       "url": "https://support.mozilla.org/en-US/kb/register-your-own-domain-firefox-relay-premium",
       "type": "official_documentation",
@@ -15,16 +25,16 @@
   "domains": {
     "mozmail.com": {
       "status": "active",
-      "sources": ["guide"],
+      "sources": ["settings", "masks", "guide"],
       "verifiedOn": "2026-12-12",
-      "matchApex": false,
+      "matchApex": true,
       "subdomains": {
         "mode": "allowed",
         "maxDepth": 1
       },
       "fieldSources": {
         "subdomains": ["guide"],
-        "matchApex": ["guide"]
+        "matchApex": ["settings", "masks"]
       }
     }
   }
