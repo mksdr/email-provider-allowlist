@@ -29,7 +29,7 @@ test("exact mailbox domains preserve local parts and provider distinctions", () 
   for (const [providerId, domains] of Object.entries({
     "kakao-mail": ["kakao.com"],
     daum: ["daum.net", "hanmail.net"],
-    nate: ["nate.com", "empas.com", "lycos.co.kr", "netsgo.com", "hanafos.com"],
+    nate: ["nate.com", "empas.com", "netsgo.com", "hanafos.com"],
     yahoo: ["yahoo.com", "myyahoo.com", "yahoo.co.uk", "yahoo.fr"],
     zoho: ["zoho.com", "zohomail.com"],
     yandex: ["yandex.com"],
@@ -44,6 +44,29 @@ test("exact mailbox domains preserve local parts and provider distinctions", () 
       assert.equal(normalize(address), address, domain);
       assert.equal(lookup(`sub.${domain}`).kind, "unknown", domain);
     }
+  }
+});
+test("Yahoo regional addresses remain usable after issuance closed", () => {
+  for (const domain of ["yahoo.co.uk", "yahoo.fr"]) {
+    const { metadata } = lookup(domain);
+    assert.equal(metadata.status, "legacy", domain);
+    assert.equal(metadata.existingAddresses, true, domain);
+    assert.equal(metadata.newAddresses, false, domain);
+  }
+  for (const domain of ["yahoo.com", "myyahoo.com"])
+    assert.equal(lookup(domain).metadata.newAddresses, true, domain);
+});
+test("Nate account access and mailbox availability are distinct", () => {
+  const retired = lookup("lycos.co.kr");
+  assert.equal(retired.providerId, "nate");
+  assert.equal(retired.metadata.status, "inactive");
+  assert.equal(retired.metadata.existingAddresses, false);
+  assert.equal(retired.metadata.newAddresses, false);
+  assert.equal(isAllowed("u@lycos.co.kr"), false);
+  for (const domain of ["netsgo.com", "hanafos.com"]) {
+    const { metadata } = lookup(domain);
+    assert.equal(metadata.existingAddresses, true, domain);
+    assert.equal(metadata.newAddresses, undefined, domain);
   }
 });
 test("DNS label boundaries, explicit records and scoped rules", () => {

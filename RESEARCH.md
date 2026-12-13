@@ -14,7 +14,6 @@ Rows are leads outside the build. The recorded outcome describes the reviewed pa
 
 | Service            | Evidence still needed                                                              | Page examined                                                                                                                                  |
 | ------------------ | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Yahoo              | Verify whether new accounts can use yahoo.co.uk or yahoo.fr.                       | [Source](https://help.yahoo.com/kb/SLN2153.html)                                                                                               |
 | AOL                | Access denied                                                                      | [Source](https://www.aol.com/products/mail)                                                                                                    |
 | Zoho               | Confirm which personal address domains are available at signup.                    | [Source](https://www.zoho.com/mail/help/imap-access.html)                                                                                      |
 | Yandex             | Verify individual domain aliases beyond yandex.com.                                | [Source](https://yandex.com/support/yandex-360/customers/mail/en/reg)                                                                          |
@@ -36,6 +35,8 @@ Rows are leads outside the build. The recorded outcome describes the reviewed pa
 | Apple Hide My Email | Support page rate limited. Keep separate from the Sign in with Apple relay evidence. | [Source](https://support.apple.com/en-us/105078)            |
 
 ### Regional leads
+
+Nate documents existing Netsgo accounts and linked Hanafos accounts. Its [recovery guide](https://helpdesk.nate.com/web/faq-detail?nodeId=NODE0000000004&subNodeId=NODE0000000008&faqId=KNOW0000000052) warns that recovery mail may fail for discontinued services including Hanafos, while its [dormancy guide](https://helpdesk.nate.com/web/faq-detail?nodeId=NODE0000000004&subNodeId=NODE0000000027&faqId=KNOW0000000098) describes receipt through Nate. Verify new address issuance for netsgo.com and hanafos.com separately from account access.
 
 | Service            | Evidence still needed                                                  | Page examined                                                            |
 | ------------------ | ---------------------------------------------------------------------- | ------------------------------------------------------------------------ |

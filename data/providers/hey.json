@@ -10,12 +10,17 @@
       "url": "https://www.hey.com/pricing/",
       "type": "official_website",
       "note": "The paid HEY for You plan offers a free trial and lets each subscriber choose an @hey.com address for a personal mailbox."
+    },
+    "signup": {
+      "url": "https://app.hey.com/sign_up",
+      "type": "official_signup",
+      "note": "The public personal signup page lets visitors start account creation without an invitation and explains that they choose an @hey.com address after setup."
     }
   },
   "domains": {
     "hey.com": {
       "status": "active",
-      "sources": ["pricing"],
+      "sources": ["pricing", "signup"],
       "verifiedOn": "2026-12-13",
       "newAddresses": true
     }
