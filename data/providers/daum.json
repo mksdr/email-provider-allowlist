@@ -1,0 +1,34 @@
+{
+  "id": "daum",
+  "name": "다음메일",
+  "website": "https://mail.daum.net/",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "addresses": {
+      "url": "https://cs.daum.net/faq/service/43/category/18759/detail/38672",
+      "type": "official_documentation",
+      "note": "Daum identifies both ID@daum.net and ID@hanmail.net as user email addresses."
+    },
+    "sender": {
+      "url": "https://cs.daum.net/faq/service/43/category/4592/detail/34508",
+      "type": "official_documentation",
+      "note": "Users can select daum.net or hanmail.net as the sending domain in the default mailbox settings."
+    }
+  },
+  "domains": {
+    "daum.net": {
+      "status": "active",
+      "sources": ["addresses", "sender"],
+      "verifiedOn": "2026-12-13",
+      "existingAddresses": true
+    },
+    "hanmail.net": {
+      "status": "active",
+      "sources": ["addresses", "sender"],
+      "verifiedOn": "2026-12-13",
+      "existingAddresses": true
+    }
+  }
+}

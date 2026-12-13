@@ -1,0 +1,28 @@
+{
+  "id": "kakao-mail",
+  "name": "카카오메일",
+  "website": "https://mail.kakao.com/",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "overview": {
+      "url": "https://www.kakaocorp.com/page/service/service/KakaoMail",
+      "type": "official_website",
+      "note": "The account switcher screenshot under 간편한 메일 서비스 전환 shows an @kakao.com mailbox alongside a separate Daum mailbox."
+    },
+    "client": {
+      "url": "https://t1.kakaocdn.net/kakaomail_static/mint/dist/1.2.19/static/js/index-DGD-8Z8K.js",
+      "type": "official_code",
+      "note": "The webmail client displays @kakao.com beside the user ID field for Kakao accounts and appends it to a bare ID during account setup."
+    }
+  },
+  "domains": {
+    "kakao.com": {
+      "status": "active",
+      "sources": ["overview", "client"],
+      "verifiedOn": "2026-12-13",
+      "existingAddresses": true
+    }
+  }
+}

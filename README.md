@@ -95,6 +95,8 @@ print(provider["name"], provider["sources"][record["sources"][0]]["url"])
 - **allowlist.txt** contains exact domains eligible under the default strict policy. **allowlist.csv** adds providerId, effective serviceType and status. Both omit wildcard expansion, inactive records and bases verified only for subdomain use. A usable legacy domain can appear in either.
 - **schemas/provider.schema.json** validates authoring records. Each provider owns its domain map. Sorted keys, fixed UTF-8 serialization and no build timestamp keep the output reproducible. Generated files ship with release artifacts and npm. Git tracks the reviewable originals.
 
+An `active` status describes current service. To check whether a provider issues new addresses, read `newAddresses` in **domains.json**. An omitted flag means issuance is unknown.
+
 ## Runtime support
 
 Node 24.22.3 ran the test suite and imported a locally installed npm tarball offline. Bun 1.4.5, Deno 2.9.6 and Chromium 156 ran the ESM API smoke test. These are the tested versions and scope. Browser use requires serving the JS and JSON modules together with appropriate MIME types, or a bundler supporting JSON import attributes. The package has no external runtime dependencies or CommonJS-specific build.

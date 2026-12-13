@@ -10,6 +10,26 @@
       "url": "https://mail.nate.com/",
       "type": "official_website",
       "note": "Login instructions explicitly tell Empas users to enter the address with @empas.com."
+    },
+    "accounts": {
+      "url": "https://helpdesk.nate.com/web/faq-detail?nodeId=NODE0000000040&subNodeId=NODE0000000042&faqId=KNOW0000000301",
+      "type": "official_documentation",
+      "note": "Registering a Nate ID creates a mailbox. The guide describes continued access for Netsgo and Empas accounts and linking an existing Hanafos account. It does not specify new address availability for those domains."
+    },
+    "imap": {
+      "url": "https://helpdesk.nate.com/web/faq-detail?nodeId=NODE0000000040&subNodeId=NODE0000000050&faqId=KNOW0000000375",
+      "type": "official_documentation",
+      "note": "The mail client guide lists nate.com, netsgo.com and hanafos.com among the account domains for IMAP and SMTP setup. Client configuration alone does not establish continued delivery."
+    },
+    "lycos-retirement": {
+      "url": "https://helpdesk.nate.com/web/notice/nate-pc-detail?id=3893",
+      "type": "official_documentation",
+      "note": "Nate ended @lycos.co.kr mail service on 2016-10-13. Sending, receiving and forwarding stopped. Users who kept their Lycos ID could still sign in and read archived mail."
+    },
+    "hanafos-receipt": {
+      "url": "https://helpdesk.nate.com/web/faq-detail?nodeId=NODE0000000004&subNodeId=NODE0000000027&faqId=KNOW0000000098",
+      "type": "official_documentation",
+      "note": "Nate's dormant account FAQ names hanafos.com as an example of a domain whose mail users can receive through Nate."
     }
   },
   "domains": {
@@ -17,6 +37,32 @@
       "status": "active",
       "sources": ["guide"],
       "verifiedOn": "2026-12-09",
+      "existingAddresses": true
+    },
+    "nate.com": {
+      "status": "active",
+      "sources": ["accounts", "imap"],
+      "verifiedOn": "2026-12-13",
+      "newAddresses": true,
+      "existingAddresses": true
+    },
+    "lycos.co.kr": {
+      "status": "inactive",
+      "sources": ["lycos-retirement"],
+      "verifiedOn": "2026-12-13",
+      "newAddresses": false,
+      "existingAddresses": false
+    },
+    "netsgo.com": {
+      "status": "active",
+      "sources": ["accounts", "imap"],
+      "verifiedOn": "2026-12-13",
+      "existingAddresses": true
+    },
+    "hanafos.com": {
+      "status": "active",
+      "sources": ["accounts", "imap", "hanafos-receipt"],
+      "verifiedOn": "2026-12-13",
       "existingAddresses": true
     }
   }

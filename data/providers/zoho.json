@@ -1,0 +1,34 @@
+{
+  "id": "zoho",
+  "name": "Zoho Mail",
+  "website": "https://www.zoho.com/mail/",
+  "serviceType": "mailbox",
+  "registration": "unknown",
+  "pricing": "unknown",
+  "sources": {
+    "outlook": {
+      "url": "https://www.zoho.com/mail/help/outlook-imap-access.html",
+      "type": "official_documentation",
+      "note": "The Outlook setup guide identifies @zoho.com as a personal account email address and distinguishes it from hosted organization addresses."
+    },
+    "imap": {
+      "url": "https://www.zoho.com/mail/help/imap-access.html",
+      "type": "official_documentation",
+      "note": "The incoming and outgoing mail settings identify @zohomail.com addresses for personal users."
+    }
+  },
+  "domains": {
+    "zoho.com": {
+      "status": "active",
+      "sources": ["outlook"],
+      "verifiedOn": "2026-12-13",
+      "existingAddresses": true
+    },
+    "zohomail.com": {
+      "status": "active",
+      "sources": ["imap"],
+      "verifiedOn": "2026-12-13",
+      "existingAddresses": true
+    }
+  }
+}

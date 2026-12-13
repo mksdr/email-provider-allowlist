@@ -1,0 +1,23 @@
+{
+  "id": "yandex",
+  "name": "Yandex Mail",
+  "website": "https://mail.yandex.com/",
+  "serviceType": "mailbox",
+  "registration": "public",
+  "pricing": "unknown",
+  "sources": {
+    "registration": {
+      "url": "https://yandex.com/support/yandex-360/customers/mail/en/reg",
+      "type": "official_documentation",
+      "note": "The registration guide shows how a username becomes an @yandex.com mailbox address. Registration can also assign a domain alias automatically."
+    }
+  },
+  "domains": {
+    "yandex.com": {
+      "status": "active",
+      "sources": ["registration"],
+      "verifiedOn": "2026-12-13",
+      "newAddresses": true
+    }
+  }
+}
