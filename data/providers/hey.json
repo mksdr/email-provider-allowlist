@@ -1,0 +1,23 @@
+{
+  "id": "hey",
+  "name": "HEY",
+  "website": "https://www.hey.com/",
+  "serviceType": "mailbox",
+  "registration": "public",
+  "pricing": "paid",
+  "sources": {
+    "pricing": {
+      "url": "https://www.hey.com/pricing/",
+      "type": "official_website",
+      "note": "The paid HEY for You plan offers a free trial and lets each subscriber choose an @hey.com address for a personal mailbox."
+    }
+  },
+  "domains": {
+    "hey.com": {
+      "status": "active",
+      "sources": ["pricing"],
+      "verifiedOn": "2026-12-13",
+      "newAddresses": true
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "gmx",
+  "name": "GMX Mail",
+  "website": "https://www.gmx.com/",
+  "serviceType": "mailbox",
+  "registration": "public",
+  "pricing": "free",
+  "sources": {
+    "signup": {
+      "url": "https://www.gmx.com/",
+      "type": "official_signup",
+      "note": "The free email signup form pairs a user-selected name with @gmx.com and offers an address availability check."
+    }
+  },
+  "domains": {
+    "gmx.com": {
+      "status": "active",
+      "sources": ["signup"],
+      "verifiedOn": "2026-12-13",
+      "newAddresses": true
+    }
+  }
+}

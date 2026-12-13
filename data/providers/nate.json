@@ -10,6 +10,16 @@
       "url": "https://mail.nate.com/",
       "type": "official_website",
       "note": "Login instructions explicitly tell Empas users to enter the address with @empas.com."
+    },
+    "accounts": {
+      "url": "https://helpdesk.nate.com/web/faq-detail?nodeId=NODE0000000040&subNodeId=NODE0000000042&faqId=KNOW0000000301",
+      "type": "official_documentation",
+      "note": "Registering a Nate ID creates a mailbox. Lycos, Empas and Netsgo members can keep using their accounts, and Hanafos accounts can be linked to Nate Mail."
+    },
+    "imap": {
+      "url": "https://helpdesk.nate.com/web/faq-detail?nodeId=NODE0000000040&subNodeId=NODE0000000050&faqId=KNOW0000000375",
+      "type": "official_documentation",
+      "note": "The mail client guide lists nate.com, lycos.co.kr, empas.com, netsgo.com and hanafos.com as account domains supported over IMAP and SMTP."
     }
   },
   "domains": {
@@ -17,6 +27,31 @@
       "status": "active",
       "sources": ["guide"],
       "verifiedOn": "2026-12-09",
+      "existingAddresses": true
+    },
+    "nate.com": {
+      "status": "active",
+      "sources": ["accounts", "imap"],
+      "verifiedOn": "2026-12-13",
+      "newAddresses": true,
+      "existingAddresses": true
+    },
+    "lycos.co.kr": {
+      "status": "active",
+      "sources": ["accounts", "imap"],
+      "verifiedOn": "2026-12-13",
+      "existingAddresses": true
+    },
+    "netsgo.com": {
+      "status": "active",
+      "sources": ["accounts", "imap"],
+      "verifiedOn": "2026-12-13",
+      "existingAddresses": true
+    },
+    "hanafos.com": {
+      "status": "active",
+      "sources": ["accounts", "imap"],
+      "verifiedOn": "2026-12-13",
       "existingAddresses": true
     }
   }

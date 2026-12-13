@@ -2,6 +2,7 @@
 
 ## 0.1.0 — Unreleased
 
+- Recognize 16 additional mailbox domains across Kakao Mail, Daum, Nate, Yahoo Mail, Zoho Mail, Yandex Mail, GMX and HEY. The default policy and both flat exports include these exact domains. Normalization is unchanged.
 - Validate website and source URLs against the maintenance URL rules. Restrict field citations to facts present in the domain record.
 - Check flat exports against the default policy and lookup metadata. Compare Windows and Linux registry files on pull requests and report current counts.
 - Run registry and package checks on Windows and Linux. Use LF checkouts so Git line-ending settings do not affect formatting checks.

@@ -25,10 +25,33 @@ test("mailboxes, legacy, forwarding and shared service domains", () => {
   p.name = "changed";
   assert.equal(getProvider("gmail").name, "Gmail");
 });
+test("exact mailbox domains preserve local parts and provider distinctions", () => {
+  for (const [providerId, domains] of Object.entries({
+    "kakao-mail": ["kakao.com"],
+    daum: ["daum.net", "hanmail.net"],
+    nate: ["nate.com", "empas.com", "lycos.co.kr", "netsgo.com", "hanafos.com"],
+    yahoo: ["yahoo.com", "myyahoo.com", "yahoo.co.uk", "yahoo.fr"],
+    zoho: ["zoho.com", "zohomail.com"],
+    yandex: ["yandex.com"],
+    gmx: ["gmx.com"],
+    hey: ["hey.com"],
+  })) {
+    for (const domain of domains) {
+      const address = `A.b+tag@${domain}`;
+      assert.equal(lookup(domain).providerId, providerId, domain);
+      assert.equal(classify(address).kind, "mailbox", domain);
+      assert.equal(isAllowed(address), true, domain);
+      assert.equal(normalize(address), address, domain);
+      assert.equal(lookup(`sub.${domain}`).kind, "unknown", domain);
+    }
+  }
+});
 test("DNS label boundaries, explicit records and scoped rules", () => {
   for (const d of [
     "evilgmail.com",
     "gmail.com.example.org",
+    "fakekakao.com",
+    "yahoo.com.example.org",
     "a.gmail.com",
     "a.b.anonaddy.com",
     "sub.anonaddy.me",

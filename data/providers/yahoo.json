@@ -1,0 +1,43 @@
+{
+  "id": "yahoo",
+  "name": "Yahoo Mail",
+  "website": "https://mail.yahoo.com/",
+  "serviceType": "mailbox",
+  "registration": "public",
+  "pricing": "unknown",
+  "sources": {
+    "domains": {
+      "url": "https://help.yahoo.com/kb/SLN2153.html",
+      "type": "official_documentation",
+      "note": "Yahoo describes @yahoo.com and @myyahoo.com as signup options. It gives @yahoo.co.uk and @yahoo.fr as examples of older regional addresses and explains that delivery requires the correct suffix."
+    }
+  },
+  "domains": {
+    "yahoo.com": {
+      "status": "active",
+      "sources": ["domains"],
+      "verifiedOn": "2026-12-13",
+      "newAddresses": true,
+      "existingAddresses": true
+    },
+    "myyahoo.com": {
+      "status": "active",
+      "sources": ["domains"],
+      "verifiedOn": "2026-12-13",
+      "newAddresses": true,
+      "existingAddresses": true
+    },
+    "yahoo.co.uk": {
+      "status": "active",
+      "sources": ["domains"],
+      "verifiedOn": "2026-12-13",
+      "existingAddresses": true
+    },
+    "yahoo.fr": {
+      "status": "active",
+      "sources": ["domains"],
+      "verifiedOn": "2026-12-13",
+      "existingAddresses": true
+    }
+  }
+}
